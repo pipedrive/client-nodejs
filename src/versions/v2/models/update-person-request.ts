@@ -33,10 +33,20 @@ import { PersonItemPhone } from './person-item-phone';
 */
 export interface UpdatePersonRequest {
     /**
-    * The name of the person
+    * The name of the person. Cannot be combined with `first_name` or `last_name`.
     * @type {string}
     */
     'name'?: string;
+    /**
+    * The first name of the person. Cannot be combined with `name`. If sent without `last_name`, the person\'s current last name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'first_name'?: string;
+    /**
+    * The last name of the person. Cannot be combined with `name`. If sent without `first_name`, the person\'s current first name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'last_name'?: string;
     /**
     * The ID of the user who owns the person
     * @type {number}
