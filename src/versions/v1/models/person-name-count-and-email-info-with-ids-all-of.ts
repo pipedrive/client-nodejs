@@ -29,7 +29,7 @@ export interface PersonNameCountAndEmailInfoWithIdsAllOf {
     * The ID of the organization related to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The ID of the person with what the main person was merged
     * @type {number}

@@ -7,6 +7,21 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+### Changed
+- Breaking (TypeScript): the response fields listed under Fixed are now typed `T | null` in the Node.js SDK, so TypeScript code compiled with `strictNullChecks` must handle `null` where it reads them.
+### Fixed
+- Marked response fields that can be `null` as `nullable: true` in Activities, ActivityTypes, Persons, Projects and ProjectTemplates endpoints (v1):
+  - `subject`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `update_user_id`, `source_timezone`, `deal_id`, `person_id`, `org_id`, `location`, `public_description` and all `location_*` subfields of activity items in `GET /v1/projects/{id}/activities`. `deal_id`, `person_id`, `org_id`, `location`, `public_description`, `note`, `subject`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `reference_type`, `reference_id`, `last_notification_time`, `last_notification_user_id`, `notification_language_id`, `update_user_id`, `source_timezone`, `rec_rule`, `rec_rule_extension`, `rec_master_activity_id`, `calendar_sync_include_context`, `org_name`, `person_name` and `deal_title` are nullable in activity items in `GET /v1/recents`
+  - `color` and `update_time` of activity types in `GET /v1/activityTypes`, `POST /v1/activityTypes`, `PUT /v1/activityTypes/{id}`, `DELETE /v1/activityTypes/{id}` and `GET /v1/recents`
+  - `first_name` of person items in `PUT /v1/persons/{id}/merge`, `GET /v1/deals/{id}/participants`, `POST /v1/deals/{id}/participants` and `GET /v1/recents`, and `org_id` of person items in `PUT /v1/persons/{id}/merge` and `GET /v1/recents`
+  - `description`, `start_date`, `end_date`, `labels`, `archive_time`, `deal_ids`, `org_id` and `person_id` of projects in `GET /v1/projects`, `POST /v1/projects`, `GET /v1/projects/{id}`, `PUT /v1/projects/{id}` and `POST /v1/projects/{id}/archive`. `description`, `start_date`, `end_date` and `labels` share their schema with the `POST /v1/projects` and `PUT /v1/projects/{id}` request bodies, so only they are shown as nullable there too; both requests accept `null` for them. `deal_ids`, `org_id` and `person_id` are nullable in responses only; the request bodies are unchanged for them. In the Node.js SDK, `ProjectAllOf1` is now used only by `Project` (with `deal_ids`, `org_id` and `person_id` nullable), and `AddProjectRequest` and `UpdateProjectRequest` use the new `AddProjectRequestAllOf1` type instead; their properties are unchanged
+  - `phase_id` and `group_id` of plan items in `GET /v1/projects/{id}/plan`, `PUT /v1/projects/{id}/plan/activities/{activityId}` and `PUT /v1/projects/{id}/plan/tasks/{taskId}`
+  - `description` of project templates in `GET /v1/projectTemplates` and `GET /v1/projectTemplates/{id}`
+- Marked response fields that can be `null` as `nullable: true` in Activities, Persons, Projects and ProjectTemplates endpoints (v2):
+  - `subject`, `creator_user_id`, `update_time`, `due_date`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `public_description`, `priority`, `note` and the `name`, `status`, `person_id` and `user_id` of `attendees` in `GET /api/v2/activities`, `POST /api/v2/activities`, `GET /api/v2/activities/{id}` and `PATCH /api/v2/activities/{id}`
+  - `org_id`, `notes`, `birthday` and `job_title` in `GET /api/v2/persons`, `POST /api/v2/persons`, `GET /api/v2/persons/{id}` and `PATCH /api/v2/persons/{id}`
+  - `description`, `start_date` and `end_date` in `GET /api/v2/projects`, `POST /api/v2/projects`, `GET /api/v2/projects/archived`, `GET /api/v2/projects/{id}`, `PATCH /api/v2/projects/{id}` and `POST /api/v2/projects/{id}/archive`
+  - `description` in `GET /api/v2/projectTemplates` and `GET /api/v2/projectTemplates/{id}`
 
 ## [37.0.0] - 2026-11-25
 ### Added
