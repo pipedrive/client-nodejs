@@ -26,7 +26,7 @@ import { AddDealFieldOptions200Response } from '../models';
 // @ts-ignore
 import { AddDealFieldOptionsRequestInner } from '../models';
 // @ts-ignore
-import { AddProductField200Response } from '../models';
+import { AddDealProductField200Response } from '../models';
 // @ts-ignore
 import { AddProductFieldRequest } from '../models';
 // @ts-ignore
@@ -34,7 +34,7 @@ import { DeleteDealFieldOptionsRequestInner } from '../models';
 // @ts-ignore
 import { DeletePersonField200Response } from '../models';
 // @ts-ignore
-import { GetProductFields200Response } from '../models';
+import { GetDealProductFields200Response } from '../models';
 // @ts-ignore
 import { UpdateDealFieldOptionsRequestInner } from '../models';
 // @ts-ignore
@@ -433,7 +433,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async addProductField(AddProductFieldRequest: AddProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddProductField200Response>> {
+        async addProductField(AddProductFieldRequest: AddProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddDealProductField200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.addProductField(AddProductFieldRequest, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -444,7 +444,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async addProductFieldWithHttpInfo(AddProductFieldRequest: AddProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddProductField200Response>>> {
+        async addProductFieldWithHttpInfo(AddProductFieldRequest: AddProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddDealProductField200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.addProductField(AddProductFieldRequest, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
@@ -526,7 +526,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async getProductField(field_code: string, include_fields?: Set<'ui_visibility'>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddProductField200Response>> {
+        async getProductField(field_code: string, include_fields?: Set<'ui_visibility'>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddDealProductField200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProductField(field_code, include_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -538,7 +538,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async getProductFieldWithHttpInfo(field_code: string, include_fields?: Set<'ui_visibility'>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddProductField200Response>>> {
+        async getProductFieldWithHttpInfo(field_code: string, include_fields?: Set<'ui_visibility'>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddDealProductField200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProductField(field_code, include_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
@@ -551,7 +551,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async getProductFields(include_fields?: Set<'ui_visibility'>, limit?: number, cursor?: string, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetProductFields200Response>> {
+        async getProductFields(include_fields?: Set<'ui_visibility'>, limit?: number, cursor?: string, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetDealProductFields200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProductFields(include_fields, limit, cursor, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -564,7 +564,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async getProductFieldsWithHttpInfo(include_fields?: Set<'ui_visibility'>, limit?: number, cursor?: string, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetProductFields200Response>>> {
+        async getProductFieldsWithHttpInfo(include_fields?: Set<'ui_visibility'>, limit?: number, cursor?: string, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetDealProductFields200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProductFields(include_fields, limit, cursor, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
@@ -576,7 +576,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async updateProductField(field_code: string, UpdateProductFieldRequest: UpdateProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddProductField200Response>> {
+        async updateProductField(field_code: string, UpdateProductFieldRequest: UpdateProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AddDealProductField200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateProductField(field_code, UpdateProductFieldRequest, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -588,7 +588,7 @@ export const ProductFieldsApiFp = function(configuration?: Configuration) {
 
          * @throws {RequiredError}
          */
-        async updateProductFieldWithHttpInfo(field_code: string, UpdateProductFieldRequest: UpdateProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddProductField200Response>>> {
+        async updateProductFieldWithHttpInfo(field_code: string, UpdateProductFieldRequest: UpdateProductFieldRequest, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<AddDealProductField200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateProductField(field_code, UpdateProductFieldRequest, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
@@ -633,10 +633,10 @@ export const ProductFieldsApiFactory = function (configuration?: Configuration, 
 
          * @throws {RequiredError}
          */
-        addProductField(requestParameters: ProductFieldsApiAddProductFieldRequest, ): Promise<AddProductField200Response> {
+        addProductField(requestParameters: ProductFieldsApiAddProductFieldRequest, ): Promise<AddDealProductField200Response> {
             return localVarFp.addProductField(requestParameters.AddProductFieldRequest, ).then((request) => request(axios, basePath));
         },
-        addProductFieldWithHttpInfo(requestParameters: ProductFieldsApiAddProductFieldRequest, ): Promise<ApiResponse<AddProductField200Response>> {
+        addProductFieldWithHttpInfo(requestParameters: ProductFieldsApiAddProductFieldRequest, ): Promise<ApiResponse<AddDealProductField200Response>> {
             return localVarFp.addProductFieldWithHttpInfo(requestParameters.AddProductFieldRequest, ).then((request) => request(axios, basePath));
         },
         /**
@@ -685,10 +685,10 @@ export const ProductFieldsApiFactory = function (configuration?: Configuration, 
 
          * @throws {RequiredError}
          */
-        getProductField(requestParameters: ProductFieldsApiGetProductFieldRequest, ): Promise<AddProductField200Response> {
+        getProductField(requestParameters: ProductFieldsApiGetProductFieldRequest, ): Promise<AddDealProductField200Response> {
             return localVarFp.getProductField(requestParameters.field_code, requestParameters.include_fields, ).then((request) => request(axios, basePath));
         },
-        getProductFieldWithHttpInfo(requestParameters: ProductFieldsApiGetProductFieldRequest, ): Promise<ApiResponse<AddProductField200Response>> {
+        getProductFieldWithHttpInfo(requestParameters: ProductFieldsApiGetProductFieldRequest, ): Promise<ApiResponse<AddDealProductField200Response>> {
             return localVarFp.getProductFieldWithHttpInfo(requestParameters.field_code, requestParameters.include_fields, ).then((request) => request(axios, basePath));
         },
         /**
@@ -698,10 +698,10 @@ export const ProductFieldsApiFactory = function (configuration?: Configuration, 
 
          * @throws {RequiredError}
          */
-        getProductFields(requestParameters: ProductFieldsApiGetProductFieldsRequest = {}, ): Promise<GetProductFields200Response> {
+        getProductFields(requestParameters: ProductFieldsApiGetProductFieldsRequest = {}, ): Promise<GetDealProductFields200Response> {
             return localVarFp.getProductFields(requestParameters.include_fields, requestParameters.limit, requestParameters.cursor, ).then((request) => request(axios, basePath));
         },
-        getProductFieldsWithHttpInfo(requestParameters: ProductFieldsApiGetProductFieldsRequest = {}, ): Promise<ApiResponse<GetProductFields200Response>> {
+        getProductFieldsWithHttpInfo(requestParameters: ProductFieldsApiGetProductFieldsRequest = {}, ): Promise<ApiResponse<GetDealProductFields200Response>> {
             return localVarFp.getProductFieldsWithHttpInfo(requestParameters.include_fields, requestParameters.limit, requestParameters.cursor, ).then((request) => request(axios, basePath));
         },
         /**
@@ -711,10 +711,10 @@ export const ProductFieldsApiFactory = function (configuration?: Configuration, 
 
          * @throws {RequiredError}
          */
-        updateProductField(requestParameters: ProductFieldsApiUpdateProductFieldRequest, ): Promise<AddProductField200Response> {
+        updateProductField(requestParameters: ProductFieldsApiUpdateProductFieldRequest, ): Promise<AddDealProductField200Response> {
             return localVarFp.updateProductField(requestParameters.field_code, requestParameters.UpdateProductFieldRequest, ).then((request) => request(axios, basePath));
         },
-        updateProductFieldWithHttpInfo(requestParameters: ProductFieldsApiUpdateProductFieldRequest, ): Promise<ApiResponse<AddProductField200Response>> {
+        updateProductFieldWithHttpInfo(requestParameters: ProductFieldsApiUpdateProductFieldRequest, ): Promise<ApiResponse<AddDealProductField200Response>> {
             return localVarFp.updateProductFieldWithHttpInfo(requestParameters.field_code, requestParameters.UpdateProductFieldRequest, ).then((request) => request(axios, basePath));
         },
         /**
