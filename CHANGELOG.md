@@ -7,6 +7,14 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+### Added
+- Added the Deal product fields v2 API to manage the schema of deal products (products attached to deals):
+  - `GET /api/v2/dealProductFields` and `POST /api/v2/dealProductFields`
+  - `GET /api/v2/dealProductFields/{field_code}`, `PATCH /api/v2/dealProductFields/{field_code}` and `DELETE /api/v2/dealProductFields/{field_code}`
+  - `POST /api/v2/dealProductFields/{field_code}/options`, `PATCH /api/v2/dealProductFields/{field_code}/options` and `DELETE /api/v2/dealProductFields/{field_code}/options`
+- Documented deal product custom fields in the v2 Deal products API:
+  - `custom_fields` object in the request bodies of `POST /api/v2/deals/{id}/products`, `POST /api/v2/deals/{id}/products/bulk` and `PATCH /api/v2/deals/{id}/products/{product_attachment_id}` and in deal product responses
+  - `custom_fields` query parameter on `GET /api/v2/deals/{id}/products` and `GET /api/v2/deals/products`
 
 ## [37.0.0] - 2026-11-25
 ### Added

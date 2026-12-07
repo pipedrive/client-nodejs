@@ -18,7 +18,7 @@
 import { AddProjectRequestAllOf } from './add-project-request-all-of';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProjectAllOf1 } from './project-all-of1';
+import { AddProjectRequestAllOf1 } from './add-project-request-all-of1';
 // May contain unused imports in some cases
 // @ts-ignore
 import { RequiredPostProjectParameters } from './required-post-project-parameters';
@@ -27,6 +27,6 @@ import { RequiredPostProjectParameters } from './required-post-project-parameter
  * @type AddProjectRequest
  * @export
  */
-export type AddProjectRequest = AddProjectRequestAllOf & ProjectAllOf1 & RequiredPostProjectParameters;
+export type AddProjectRequest = AddProjectRequestAllOf & AddProjectRequestAllOf1 & RequiredPostProjectParameters;
 
 

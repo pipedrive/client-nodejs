@@ -33,10 +33,20 @@ import { PersonItemPhone } from './person-item-phone';
 */
 export interface AddPersonRequest {
     /**
-    * The name of the person
+    * The name of the person. Required unless both `first_name` and `last_name` are given; do not combine it with them.
     * @type {string}
     */
-    'name': string;
+    'name'?: string;
+    /**
+    * The first name of the person. Must be sent together with `last_name` and cannot be combined with `name`. Can be an empty string if `last_name` is not empty. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'first_name'?: string;
+    /**
+    * The last name of the person. Must be sent together with `first_name` and cannot be combined with `name`. Can be an empty string if `first_name` is not empty. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'last_name'?: string;
     /**
     * The ID of the user who owns the person
     * @type {number}
