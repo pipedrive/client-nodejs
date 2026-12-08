@@ -21,14 +21,14 @@ import { GetActivityFields200ResponseDataInnerOptionsInner } from './get-activit
 import { GetActivityFields200ResponseDataInnerSubfieldsInner } from './get-activity-fields200-response-data-inner-subfields-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import { GetActivityFields200ResponseDataInnerUiVisibility } from './get-activity-fields200-response-data-inner-ui-visibility';
+import { GetDealProductFields200ResponseDataInnerUiVisibility } from './get-deal-product-fields200-response-data-inner-ui-visibility';
 
 /**
 * 
 * @export
-* @interface GetProductFields200ResponseDataInner
+* @interface GetDealProductFields200ResponseDataInner
 */
-export interface GetProductFields200ResponseDataInner {
+export interface GetDealProductFields200ResponseDataInner {
     /**
     * The display name/label of the field
     * @type {string}
@@ -43,7 +43,7 @@ export interface GetProductFields200ResponseDataInner {
     * The type of the field
     * @type {string}
     */
-    'field_type': GetProductFields200ResponseDataInnerFieldTypeConst;
+    'field_type': GetDealProductFields200ResponseDataInnerFieldTypeConst;
     /**
     * Whether this is a user-created custom field
     * @type {boolean}
@@ -66,12 +66,12 @@ export interface GetProductFields200ResponseDataInner {
     'subfields'?: Array<GetActivityFields200ResponseDataInnerSubfieldsInner> | null;
     /**
     * 
-    * @type {GetActivityFields200ResponseDataInnerUiVisibility}
+    * @type {GetDealProductFields200ResponseDataInnerUiVisibility}
     */
-    'ui_visibility'?: GetActivityFields200ResponseDataInnerUiVisibility;
+    'ui_visibility'?: GetDealProductFields200ResponseDataInnerUiVisibility;
 }
 
-                export const GetProductFields200ResponseDataInnerFieldTypeConst = {
+                export const GetDealProductFields200ResponseDataInnerFieldTypeConst = {
                         int: 'int',
                         double: 'double',
                         boolean: 'boolean',
@@ -107,6 +107,6 @@ export interface GetProductFields200ResponseDataInner {
                         projects_phase: 'projects_phase'
                 } as const;
 
-                export type GetProductFields200ResponseDataInnerFieldTypeConst = typeof GetProductFields200ResponseDataInnerFieldTypeConst[keyof typeof GetProductFields200ResponseDataInnerFieldTypeConst];
+                export type GetDealProductFields200ResponseDataInnerFieldTypeConst = typeof GetDealProductFields200ResponseDataInnerFieldTypeConst[keyof typeof GetDealProductFields200ResponseDataInnerFieldTypeConst];
 
 

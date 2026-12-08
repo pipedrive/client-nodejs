@@ -18,14 +18,14 @@
 import { GetActivityFields200ResponseAdditionalData } from './get-activity-fields200-response-additional-data';
 // May contain unused imports in some cases
 // @ts-ignore
-import { GetProductFields200ResponseDataInner } from './get-product-fields200-response-data-inner';
+import { GetDealProductFields200ResponseDataInner } from './get-deal-product-fields200-response-data-inner';
 
 /**
 * 
 * @export
-* @interface GetProductFields200Response
+* @interface GetDealProductFields200Response
 */
-export interface GetProductFields200Response {
+export interface GetDealProductFields200Response {
     /**
     * Whether the request was successful
     * @type {boolean}
@@ -33,9 +33,9 @@ export interface GetProductFields200Response {
     'success'?: boolean;
     /**
     * 
-    * @type {Array<GetProductFields200ResponseDataInner>}
+    * @type {Array<GetDealProductFields200ResponseDataInner>}
     */
-    'data'?: Array<GetProductFields200ResponseDataInner>;
+    'data'?: Array<GetDealProductFields200ResponseDataInner>;
     /**
     * 
     * @type {GetActivityFields200ResponseAdditionalData}
