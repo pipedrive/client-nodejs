@@ -34,11 +34,11 @@ export interface GetProjectPlanResponseDataInner {
     * The ID of the board this project is associated with. If null then plan item is not in any phase.
     * @type {number}
     */
-    'phase_id'?: number;
+    'phase_id'?: number | null;
     /**
     * The ID of the board this project is associated with. If null then plan item is not in any group.
     * @type {number}
     */
-    'group_id'?: number;
+    'group_id'?: number | null;
 }
 
