@@ -33,9 +33,9 @@ export interface AddActivityRequest {
     * The subject of the activity
     * @type {string}
     */
-    'subject'?: string;
+    'subject'?: string | null;
     /**
-    * The type of the activity
+    * The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.
     * @type {string}
     */
     'type'?: string;
@@ -48,42 +48,42 @@ export interface AddActivityRequest {
     * The ID of the deal linked to the activity
     * @type {number}
     */
-    'deal_id'?: number;
+    'deal_id'?: number | null;
     /**
     * The ID of the lead linked to the activity
     * @type {string}
     */
-    'lead_id'?: string;
+    'lead_id'?: string | null;
     /**
     * The ID of the organization linked to the activity
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The ID of the project linked to the activity
     * @type {number}
     */
-    'project_id'?: number;
+    'project_id'?: number | null;
     /**
     * The due date of the activity
     * @type {string}
     */
     'due_date'?: string;
     /**
-    * The due time of the activity
+    * The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.
     * @type {string}
     */
-    'due_time'?: string;
+    'due_time'?: string | null;
     /**
-    * The duration of the activity
+    * The duration of the activity, in H:MM format, for example 1:30.
     * @type {string}
     */
-    'duration'?: string;
+    'duration'?: string | null;
     /**
     * Whether the activity marks the assignee as busy or not in their calendar
     * @type {boolean}
     */
-    'busy'?: boolean;
+    'busy'?: boolean | null;
     /**
     * Whether the activity is marked as done or not
     * @type {boolean}
@@ -93,27 +93,27 @@ export interface AddActivityRequest {
     * 
     * @type {AddActivityRequestLocation}
     */
-    'location'?: AddActivityRequestLocation;
+    'location'?: AddActivityRequestLocation | null;
     /**
     * The participants of the activity. Use this to set the activity\'s person — a primary participant (`primary: true`) sets `person_id` on the activity.
     * @type {Array<AddActivityRequestParticipantsInner>}
     */
-    'participants'?: Array<AddActivityRequestParticipantsInner>;
+    'participants'?: Array<AddActivityRequestParticipantsInner> | null;
     /**
     * The attendees of the activity
     * @type {Array<AddActivityRequestAttendeesInner>}
     */
-    'attendees'?: Array<AddActivityRequestAttendeesInner>;
+    'attendees'?: Array<AddActivityRequestAttendeesInner> | null;
     /**
     * The public description of the activity
     * @type {string}
     */
-    'public_description'?: string;
+    'public_description'?: string | null;
     /**
     * The priority of the activity. Mappable to a specific string using activityFields API.
     * @type {number}
     */
-    'priority'?: number;
+    'priority'?: number | null;
     /**
     * The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
     * @type {number}
@@ -123,6 +123,11 @@ export interface AddActivityRequest {
     * The note of the activity
     * @type {string}
     */
-    'note'?: string;
+    'note'?: string | null;
+    /**
+    * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
+    * @type {{ [key: string]: any | undefined; }}
+    */
+    'custom_fields'?: { [key: string]: any | undefined; };
 }
 

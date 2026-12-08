@@ -13,25 +13,19 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import { GetProductFields200ResponseDataInner } from './get-product-fields200-response-data-inner';
 
 /**
-* 
+* UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI.
 * @export
-* @interface AddProductField200Response
+* @interface UpdateDealProductFieldRequestUiVisibility
 */
-export interface AddProductField200Response {
+export interface UpdateDealProductFieldRequestUiVisibility {
+    [key: string]: any | any;
+
     /**
-    * Whether the request was successful
+    * Whether the field is shown in the add modal
     * @type {boolean}
     */
-    'success'?: boolean;
-    /**
-    * 
-    * @type {GetProductFields200ResponseDataInner}
-    */
-    'data'?: GetProductFields200ResponseDataInner;
+    'add_visible_flag'?: boolean;
 }
 

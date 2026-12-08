@@ -232,10 +232,11 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        getDealProducts: async (id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<RequestArgs> => {
+        getDealProducts: async (id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getDealProducts', 'id', id)
             const localVarPath = `/deals/{id}/products`
@@ -274,6 +275,10 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['sort_direction'] = sort_direction;
             }
 
+            if (custom_fields) {
+                localVarQueryParameter['custom_fields'] = Array.from(custom_fields).join(COLLECTION_FORMATS.csv);
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -293,10 +298,11 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        getDealsProducts: async (deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<RequestArgs> => {
+        getDealsProducts: async (deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<RequestArgs> => {
             // verify required parameter 'deal_ids' is not null or undefined
             assertParamExists('getDealsProducts', 'deal_ids', deal_ids)
             const localVarPath = `/deals/products`;
@@ -336,6 +342,10 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
 
             if (sort_direction !== undefined) {
                 localVarQueryParameter['sort_direction'] = sort_direction;
+            }
+
+            if (custom_fields) {
+                localVarQueryParameter['custom_fields'] = Array.from(custom_fields).join(COLLECTION_FORMATS.csv);
             }
 
 
@@ -513,11 +523,12 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        async getDealProducts(id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetDealsProductsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealProducts(id, cursor, limit, sort_by, sort_direction, );
+        async getDealProducts(id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetDealsProductsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealProducts(id, cursor, limit, sort_by, sort_direction, custom_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -528,11 +539,12 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        async getDealProductsWithHttpInfo(id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetDealsProductsResponse>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealProducts(id, cursor, limit, sort_by, sort_direction, );
+        async getDealProductsWithHttpInfo(id: number, cursor?: string, limit?: number, sort_by?: 'id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetDealsProductsResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealProducts(id, cursor, limit, sort_by, sort_direction, custom_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
         /**
@@ -543,11 +555,12 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        async getDealsProducts(deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetDealsProductsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealsProducts(deal_ids, cursor, limit, sort_by, sort_direction, );
+        async getDealsProducts(deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<GetDealsProductsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealsProducts(deal_ids, cursor, limit, sort_by, sort_direction, custom_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -558,11 +571,12 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
-        async getDealsProductsWithHttpInfo(deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetDealsProductsResponse>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealsProducts(deal_ids, cursor, limit, sort_by, sort_direction, );
+        async getDealsProductsWithHttpInfo(deal_ids: Array<number>, cursor?: string, limit?: number, sort_by?: 'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr', sort_direction?: 'asc' | 'desc', custom_fields?: Set<string>, ): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<ApiResponse<GetDealsProductsResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDealsProducts(deal_ids, cursor, limit, sort_by, sort_direction, custom_fields, );
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
         /**
@@ -661,10 +675,10 @@ export const DealProductsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         getDealProducts(requestParameters: DealProductsApiGetDealProductsRequest, ): Promise<GetDealsProductsResponse> {
-            return localVarFp.getDealProducts(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(axios, basePath));
+            return localVarFp.getDealProducts(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(axios, basePath));
         },
         getDealProductsWithHttpInfo(requestParameters: DealProductsApiGetDealProductsRequest, ): Promise<ApiResponse<GetDealsProductsResponse>> {
-            return localVarFp.getDealProductsWithHttpInfo(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(axios, basePath));
+            return localVarFp.getDealProductsWithHttpInfo(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(axios, basePath));
         },
         /**
          * Returns data about products attached to deals
@@ -674,10 +688,10 @@ export const DealProductsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         getDealsProducts(requestParameters: DealProductsApiGetDealsProductsRequest, ): Promise<GetDealsProductsResponse> {
-            return localVarFp.getDealsProducts(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(axios, basePath));
+            return localVarFp.getDealsProducts(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(axios, basePath));
         },
         getDealsProductsWithHttpInfo(requestParameters: DealProductsApiGetDealsProductsRequest, ): Promise<ApiResponse<GetDealsProductsResponse>> {
-            return localVarFp.getDealsProductsWithHttpInfo(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(axios, basePath));
+            return localVarFp.getDealsProductsWithHttpInfo(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(axios, basePath));
         },
         /**
          * Updates the details of the product that has been attached to a deal.
@@ -819,6 +833,13 @@ export interface DealProductsApiGetDealProductsRequest {
      * @memberof DealProductsApiGetDealProducts
      */
     readonly sort_direction?: 'asc' | 'desc'
+
+    /**
+     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * @type {Set<string>}
+     * @memberof DealProductsApiGetDealProducts
+     */
+    readonly custom_fields?: Set<string>
 }
 
 /**
@@ -861,6 +882,13 @@ export interface DealProductsApiGetDealsProductsRequest {
      * @memberof DealProductsApiGetDealsProducts
      */
     readonly sort_direction?: 'asc' | 'desc'
+
+    /**
+     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * @type {Set<string>}
+     * @memberof DealProductsApiGetDealsProducts
+     */
+    readonly custom_fields?: Set<string>
 }
 
 /**
@@ -1003,7 +1031,7 @@ export class DealProductsApi extends BaseAPI {
      * @memberof DealProductsApi
      */
     public getDealProducts(requestParameters: DealProductsApiGetDealProductsRequest, ) {
-        return DealProductsApiFp(this.configuration).getDealProducts(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(this.axios, this.basePath));
+        return DealProductsApiFp(this.configuration).getDealProducts(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1015,7 +1043,7 @@ export class DealProductsApi extends BaseAPI {
      * @memberof DealProductsApi
      */
     public getDealProductsWithHttpInfo(requestParameters: DealProductsApiGetDealProductsRequest, ) {
-        return DealProductsApiFp(this.configuration).getDealProductsWithHttpInfo(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(this.axios, this.basePath));
+        return DealProductsApiFp(this.configuration).getDealProductsWithHttpInfo(requestParameters.id, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1027,7 +1055,7 @@ export class DealProductsApi extends BaseAPI {
      * @memberof DealProductsApi
      */
     public getDealsProducts(requestParameters: DealProductsApiGetDealsProductsRequest, ) {
-        return DealProductsApiFp(this.configuration).getDealsProducts(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(this.axios, this.basePath));
+        return DealProductsApiFp(this.configuration).getDealsProducts(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1039,7 +1067,7 @@ export class DealProductsApi extends BaseAPI {
      * @memberof DealProductsApi
      */
     public getDealsProductsWithHttpInfo(requestParameters: DealProductsApiGetDealsProductsRequest, ) {
-        return DealProductsApiFp(this.configuration).getDealsProductsWithHttpInfo(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, ).then((request) => request(this.axios, this.basePath));
+        return DealProductsApiFp(this.configuration).getDealsProductsWithHttpInfo(requestParameters.deal_ids, requestParameters.cursor, requestParameters.limit, requestParameters.sort_by, requestParameters.sort_direction, requestParameters.custom_fields, ).then((request) => request(this.axios, this.basePath));
     }
 
     /**

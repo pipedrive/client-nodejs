@@ -7,6 +7,32 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+### Changed
+- Breaking: request schemas now match the limits the API already enforces, so values the API rejected with a 400 now fail SDK validation or typing instead:
+  - `status` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies is an enum of `open`, `won` and `lost` instead of a free string, so the Node.js SDK types it as a string union
+  - `probability` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies is limited to 0-100, `title` to 1-255 characters and `lost_reason` to 255 characters
+  - In the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies: `subject` is limited to 1-255 characters, `note` to 1-100000, `public_description` to 10000, `lead_id` to exactly 36 characters, `due_time` must be `H:MM` or `HH:MM` (hour 0-23), `duration` must be `H:MM` (up to 4 hour digits), and `owner_id`, `deal_id`, `org_id`, `project_id`, `priority` and `outcome` must be positive
+  - `org_id` in the `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}` request bodies and `owner_id` of `GET /api/v2/activities` must be positive
+  - `term` of the v2 search endpoints must have at least 1 character, and `person_id` and `organization_id` of `GET /api/v2/deals/search`, `GET /api/v2/leads/search`, `GET /api/v2/persons/search` and `GET /api/v2/projects/search` must be positive
+- Breaking (TypeScript): request fields that the API accepts `null` for are now marked `nullable: true`, so the Node.js SDK types them `T | null`:
+  - `subject`, `deal_id`, `lead_id`, `org_id`, `project_id`, `due_time`, `duration`, `busy`, `location`, `participants`, `attendees`, `public_description`, `note` and `priority` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies
+  - `probability` in the `PATCH /api/v2/deals/{id}` request body
+  - `org_id` in the `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}` request bodies
+### Added
+- `next_activity_date` is accepted in `include_fields` of `GET /api/v2/deals`, `GET /api/v2/deals/archived` and `GET /api/v2/deals/{id}`
+### Fixed
+- Removed the `maxLength: 100` of `term` in `GET /api/v2/itemSearch/field`; the search service sets no maximum for it
+- Clarified parameter formats and limits that callers often get wrong (descriptions only):
+  - `updated_since` and `updated_until` in `GET /api/v2/deals`, `GET /api/v2/deals/archived`, `GET /api/v2/activities`, `GET /api/v2/persons` and `GET /api/v2/organizations`, and `updated_since` in `GET /v1/notes`, must be RFC3339 without fractional seconds, e.g. `2025-01-01T10:20:00Z`
+  - `archive_time`, `close_time`, `won_time` and `lost_time` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies use the same RFC3339 format; `archive_time` was wrongly documented as `YYYY-MM-DD HH:MM:SS`
+  - `custom_fields` query parameter of v2 deals, activities, persons, organizations and products endpoints: values must be existing custom field keys, placeholders such as `none` are rejected, and omitting it returns all custom fields
+  - `include_fields` of `GET /api/v2/deals`, `GET /api/v2/activities`, `GET /api/v2/persons` and `GET /api/v2/organizations` (and their `/{id}` endpoints) accepts only the listed extra fields; regular fields are always returned
+  - `status` of `GET /api/v2/deals` and `GET /api/v2/deals/archived` lists its allowed values; omit it to get all not deleted deals
+  - `type` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies must be an activity type `key_string`, such as `call`, not a display name
+  - `done` of `GET /api/v2/activities` takes `true` or `false`
+  - `due_time` and `duration` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies state their formats, `H:MM` or `HH:MM` (24-hour) and `H:MM`, in their descriptions
+  - `term` of the v2 search endpoints, except `GET /api/v2/itemSearch/field`, is limited to 100 characters
+  - `pinned_to_lead_flag`, `pinned_to_deal_flag`, `pinned_to_organization_flag`, `pinned_to_person_flag`, `pinned_to_project_flag` and `pinned_to_task_flag` in the `POST /v1/notes` and `PUT /v1/notes/{id}` request bodies pin or unpin the note and take the number `1` or `0`; they were described as results filters. There is no `pinned_flag` field
 
 ## [37.0.0] - 2026-11-25
 ### Added
