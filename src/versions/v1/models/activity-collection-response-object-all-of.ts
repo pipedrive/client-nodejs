@@ -39,7 +39,7 @@ export interface ActivityCollectionResponseObjectAllOf {
     * The ID of the deal this activity is associated with
     * @type {number}
     */
-    'deal_id'?: number;
+    'deal_id'?: number | null;
     /**
     * The ID of the lead in the UUID format this activity is associated with
     * @type {string}
@@ -49,7 +49,7 @@ export interface ActivityCollectionResponseObjectAllOf {
     * The ID of the person this activity is associated with
     * @type {number}
     */
-    'person_id'?: number;
+    'person_id'?: number | null;
     /**
     * The ID of the project this activity is associated with
     * @type {number}
@@ -59,17 +59,17 @@ export interface ActivityCollectionResponseObjectAllOf {
     * The ID of the organization this activity is associated with
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The address of the activity.
     * @type {string}
     */
-    'location'?: string;
+    'location'?: string | null;
     /**
     * Additional details about the activity that is synced to your external calendar. Unlike the note added to the activity, the description is publicly visible to any guests added to the activity.
     * @type {string}
     */
-    'public_description'?: string;
+    'public_description'?: string | null;
     /**
     * The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
     * @type {number}

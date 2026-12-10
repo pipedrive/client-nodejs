@@ -39,7 +39,7 @@ export interface ActivityType {
     * A designated color for the activity type in 6-character HEX format (e.g. `FFFFFF` for white, `000000` for black)
     * @type {string}
     */
-    'color': string;
+    'color': string | null;
     /**
     * An order number for the activity type. Order numbers should be used to order the types in the activity type selections.
     * @type {number}
@@ -69,7 +69,7 @@ export interface ActivityType {
     * The update time of the activity type
     * @type {string}
     */
-    'update_time': string;
+    'update_time': string | null;
 }
 
                 export const ActivityTypeIconKeyConst = {

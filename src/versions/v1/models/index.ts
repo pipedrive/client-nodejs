@@ -46,6 +46,7 @@ export * from './add-person-picture-response-all-of';
 export * from './add-product-follower-request';
 export * from './add-project-request';
 export * from './add-project-request-all-of';
+export * from './add-project-request-all-of1';
 export * from './add-project-response';
 export * from './add-remote-file-and-link-it-to-item-response';
 export * from './add-role-assignment-request';
