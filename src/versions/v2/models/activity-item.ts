@@ -15,10 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ActivityItemLocation } from './activity-item-location';
+import { ActivityItemAttendeesInner } from './activity-item-attendees-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import { AddActivityRequestAttendeesInner } from './add-activity-request-attendees-inner';
+import { ActivityItemLocation } from './activity-item-location';
 // May contain unused imports in some cases
 // @ts-ignore
 import { AddActivityRequestParticipantsInner } from './add-activity-request-participants-inner';
@@ -38,7 +38,7 @@ export interface ActivityItem {
     * The subject of the activity
     * @type {string}
     */
-    'subject'?: string;
+    'subject'?: string | null;
     /**
     * The type of the activity
     * @type {string}
@@ -53,7 +53,12 @@ export interface ActivityItem {
     * The ID of the user who created the activity
     * @type {number}
     */
-    'creator_user_id'?: number;
+    'creator_user_id'?: number | null;
+    /**
+    * The ID of the user who last updated the activity
+    * @type {number}
+    */
+    'update_user_id'?: number | null;
     /**
     * Whether the activity is deleted or not
     * @type {boolean}
@@ -68,7 +73,7 @@ export interface ActivityItem {
     * The last updated date and time of the activity
     * @type {string}
     */
-    'update_time'?: string;
+    'update_time'?: string | null;
     /**
     * The ID of the deal linked to the activity
     * @type {number}
@@ -98,7 +103,7 @@ export interface ActivityItem {
     * The due date of the activity
     * @type {string}
     */
-    'due_date'?: string;
+    'due_date'?: string | null;
     /**
     * The due time of the activity
     * @type {string}
@@ -136,34 +141,34 @@ export interface ActivityItem {
     'participants'?: Array<AddActivityRequestParticipantsInner>;
     /**
     * The attendees of the activity
-    * @type {Array<AddActivityRequestAttendeesInner>}
+    * @type {Array<ActivityItemAttendeesInner>}
     */
-    'attendees'?: Array<AddActivityRequestAttendeesInner>;
+    'attendees'?: Array<ActivityItemAttendeesInner>;
     /**
     * The client used for the conference meeting
     * @type {string}
     */
-    'conference_meeting_client'?: string;
+    'conference_meeting_client'?: string | null;
     /**
     * The URL of the conference meeting
     * @type {string}
     */
-    'conference_meeting_url'?: string;
+    'conference_meeting_url'?: string | null;
     /**
     * The ID of the conference meeting
     * @type {string}
     */
-    'conference_meeting_id'?: string;
+    'conference_meeting_id'?: string | null;
     /**
     * The public description of the activity
     * @type {string}
     */
-    'public_description'?: string;
+    'public_description'?: string | null;
     /**
     * The priority of the activity. Mappable to a specific string using activityFields API.
     * @type {number}
     */
-    'priority'?: number;
+    'priority'?: number | null;
     /**
     * The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
     * @type {number}
@@ -173,6 +178,11 @@ export interface ActivityItem {
     * The note of the activity
     * @type {string}
     */
-    'note'?: string;
+    'note'?: string | null;
+    /**
+    * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
+    * @type {{ [key: string]: any | undefined; }}
+    */
+    'custom_fields'?: { [key: string]: any | undefined; };
 }
 
