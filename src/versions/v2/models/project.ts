@@ -34,7 +34,7 @@ export interface Project {
     * The description of the project
     * @type {string}
     */
-    'description'?: string;
+    'description'?: string | null;
     /**
     * The status of the project
     * @type {string}
@@ -59,12 +59,12 @@ export interface Project {
     * The start date of the project. Format: YYYY-MM-DD
     * @type {string}
     */
-    'start_date'?: string;
+    'start_date'?: string | null;
     /**
     * The end date of the project. Format: YYYY-MM-DD
     * @type {string}
     */
-    'end_date'?: string;
+    'end_date'?: string | null;
     /**
     * An array of IDs of the deals this project is associated with
     * @type {Array<number>}
