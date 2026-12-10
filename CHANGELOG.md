@@ -7,6 +7,9 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+### Added
+- Added the `converted` query parameter to `GET /v1/leads` and `GET /v1/leads/archived` to also return leads that were converted to a deal
+- Added the `deal_id` field (the deal the lead was converted to, `null` unless converted) to lead responses of `GET /v1/leads`, `GET /v1/leads/archived`, `POST /v1/leads`, `GET /v1/leads/{id}` and `PATCH /v1/leads/{id}`
 
 ## [37.0.0] - 2026-11-25
 ### Added
