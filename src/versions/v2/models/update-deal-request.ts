@@ -71,7 +71,7 @@ export interface UpdateDealRequest {
     */
     'is_archived'?: boolean;
     /**
-    * The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.
+    * The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.
     * @type {string}
     */
     'archive_time'?: string | null;
@@ -79,12 +79,12 @@ export interface UpdateDealRequest {
     * The status of the deal
     * @type {string}
     */
-    'status'?: string;
+    'status'?: UpdateDealRequestStatusConst;
     /**
     * The success probability percentage of the deal
     * @type {number}
     */
-    'probability'?: number;
+    'probability'?: number | null;
     /**
     * The reason for losing the deal. Can only be set if deal status is lost.
     * @type {string}
@@ -96,17 +96,17 @@ export interface UpdateDealRequest {
     */
     'visible_to'?: number;
     /**
-    * The date and time of closing the deal. Can only be set if deal status is won or lost.
+    * The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
     'close_time'?: string;
     /**
-    * The date and time of changing the deal status as won. Can only be set if deal status is won.
+    * The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
     'won_time'?: string;
     /**
-    * The date and time of changing the deal status as lost. Can only be set if deal status is lost.
+    * The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
     'lost_time'?: string;
@@ -136,4 +136,13 @@ export interface UpdateDealRequest {
     */
     'custom_fields'?: { [key: string]: any | undefined; };
 }
+
+                export const UpdateDealRequestStatusConst = {
+                        open: 'open',
+                        won: 'won',
+                        lost: 'lost'
+                } as const;
+
+                export type UpdateDealRequestStatusConst = typeof UpdateDealRequestStatusConst[keyof typeof UpdateDealRequestStatusConst];
+
 

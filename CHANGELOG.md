@@ -7,6 +7,11 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+### Changed
+- Breaking: request fields of `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` that the API already rejects `null` for with a 400 are no longer marked `nullable`, so the Node.js SDK types narrow from nullable `T | null` to non-nullable `T`:
+  - `address`, `website`, `linkedin`, `industry`, `annual_revenue` and `employee_count` in the `PATCH /api/v2/organizations/{id}` request body
+  - `postal_address` in the `PATCH /api/v2/persons/{id}` request body
+- The `address` and `postal_address` descriptions of those request bodies now say to send an empty object `{}` to clear the address. Responses and the `POST` request bodies are unchanged
 
 ## [37.0.0] - 2026-11-25
 ### Added

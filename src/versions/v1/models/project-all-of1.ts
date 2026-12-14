@@ -34,7 +34,7 @@ export interface ProjectAllOf1 {
     * The description of the project
     * @type {string}
     */
-    'description'?: string;
+    'description'?: string | null;
     /**
     * The status of the project
     * @type {string}
@@ -49,32 +49,32 @@ export interface ProjectAllOf1 {
     * The start date of the project. Format: YYYY-MM-DD.
     * @type {string}
     */
-    'start_date'?: string;
+    'start_date'?: string | null;
     /**
     * The end date of the project. Format: YYYY-MM-DD.
     * @type {string}
     */
-    'end_date'?: string;
+    'end_date'?: string | null;
     /**
     * An array of IDs of the deals this project is associated with
     * @type {Array<number>}
     */
-    'deal_ids'?: Array<number>;
+    'deal_ids'?: Array<number> | null;
     /**
     * The ID of the organization this project is associated with
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The ID of the person this project is associated with
     * @type {number}
     */
-    'person_id'?: number;
+    'person_id'?: number | null;
     /**
     * An array of IDs of the labels this project has
     * @type {Array<number>}
     */
-    'labels'?: Array<number>;
+    'labels'?: Array<number> | null;
     /**
     * The health status of the project
     * @type {number}

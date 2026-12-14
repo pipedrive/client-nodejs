@@ -15,9 +15,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonItemAddress } from './person-item-address';
-// May contain unused imports in some cases
-// @ts-ignore
 import { PersonItemEmail } from './person-item-email';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -25,6 +22,9 @@ import { PersonItemIm } from './person-item-im';
 // May contain unused imports in some cases
 // @ts-ignore
 import { PersonItemPhone } from './person-item-phone';
+// May contain unused imports in some cases
+// @ts-ignore
+import { UpdatePersonItemAddress } from './update-person-item-address';
 
 /**
 * 
@@ -33,10 +33,20 @@ import { PersonItemPhone } from './person-item-phone';
 */
 export interface UpdatePersonRequest {
     /**
-    * The name of the person
+    * The name of the person. Cannot be combined with `first_name` or `last_name`.
     * @type {string}
     */
     'name'?: string;
+    /**
+    * The first name of the person. Cannot be combined with `name`. If sent without `last_name`, the person\'s current last name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'first_name'?: string;
+    /**
+    * The last name of the person. Cannot be combined with `name`. If sent without `first_name`, the person\'s current first name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'last_name'?: string;
     /**
     * The ID of the user who owns the person
     * @type {number}
@@ -46,7 +56,7 @@ export interface UpdatePersonRequest {
     * The ID of the organization linked to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The emails of the person
     * @type {Array<PersonItemEmail>}
@@ -69,9 +79,9 @@ export interface UpdatePersonRequest {
     'label_ids'?: Array<number>;
     /**
     * 
-    * @type {PersonItemAddress}
+    * @type {UpdatePersonItemAddress}
     */
-    'postal_address'?: PersonItemAddress | null;
+    'postal_address'?: UpdatePersonItemAddress;
     /**
     * Contact sync notes of the person, maximum 10 000 characters. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.
     * @type {string}
