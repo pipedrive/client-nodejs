@@ -34,7 +34,7 @@ export interface ProjectTemplate {
     * The description of a template
     * @type {string}
     */
-    'description'?: string;
+    'description'?: string | null;
     /**
     * The ID of the project board this template is associated with
     * @type {number}

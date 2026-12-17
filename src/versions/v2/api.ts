@@ -19,6 +19,7 @@ export * from './api/activity-fields-api';
 export * from './api/beta-api';
 export * from './api/deal-fields-api';
 export * from './api/deal-installments-api';
+export * from './api/deal-product-fields-api';
 export * from './api/deal-products-api';
 export * from './api/deals-api';
 export * from './api/item-search-api';

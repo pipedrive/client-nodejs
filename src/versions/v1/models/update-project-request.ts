@@ -15,15 +15,15 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProjectAllOf } from './project-all-of';
+import { AddProjectRequestAllOf1 } from './add-project-request-all-of1';
 // May contain unused imports in some cases
 // @ts-ignore
-import { ProjectAllOf1 } from './project-all-of1';
+import { ProjectAllOf } from './project-all-of';
 
 /**
  * @type UpdateProjectRequest
  * @export
  */
-export type UpdateProjectRequest = ProjectAllOf & ProjectAllOf1;
+export type UpdateProjectRequest = AddProjectRequestAllOf1 & ProjectAllOf;
 
 

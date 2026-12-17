@@ -89,6 +89,11 @@ export interface Lead {
     */
     'source_deal_id': number | null;
     /**
+    * The ID of the deal the lead was converted to. `null` unless the lead was converted.
+    * @type {number}
+    */
+    'deal_id': number | null;
+    /**
     * A flag indicating whether the lead is archived or not
     * @type {boolean}
     */

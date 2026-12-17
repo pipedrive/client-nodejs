@@ -29,7 +29,7 @@ export interface PersonNameInfoWithOrgAndOwnerIdAllOf1 {
     * The first name of the person
     * @type {string}
     */
-    'first_name'?: string;
+    'first_name'?: string | null;
     /**
     * The last name of the person
     * @type {string}

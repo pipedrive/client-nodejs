@@ -21,7 +21,7 @@
 */
 export interface PersonItemAddress {
     /**
-    * The full address of the person
+    * The full address of the person. Send `value` with the full address whenever you set an address; the components are optional, but they are rejected when `value` is missing or `null`.
     * @type {string}
     */
     'value'?: string;
