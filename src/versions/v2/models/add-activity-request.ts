@@ -33,9 +33,9 @@ export interface AddActivityRequest {
     * The subject of the activity
     * @type {string}
     */
-    'subject'?: string;
+    'subject'?: string | null;
     /**
-    * The type of the activity
+    * The type of the activity. Must be the `key_string` of an active activity type, matched case-sensitively (key strings are lowercase, for example `call` or `meeting`), not its display name. Deactivated types (`active_flag` is `false`) are rejected. Activity types with their `key_string` and `active_flag` values are returned by `GET /v1/activityTypes`. If omitted when adding an activity, `call` is used.
     * @type {string}
     */
     'type'?: string;
@@ -48,42 +48,42 @@ export interface AddActivityRequest {
     * The ID of the deal linked to the activity
     * @type {number}
     */
-    'deal_id'?: number;
+    'deal_id'?: number | null;
     /**
     * The ID of the lead linked to the activity
     * @type {string}
     */
-    'lead_id'?: string;
+    'lead_id'?: string | null;
     /**
     * The ID of the organization linked to the activity
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The ID of the project linked to the activity
     * @type {number}
     */
-    'project_id'?: number;
+    'project_id'?: number | null;
     /**
     * The due date of the activity
     * @type {string}
     */
     'due_date'?: string;
     /**
-    * The due time of the activity
+    * The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.
     * @type {string}
     */
-    'due_time'?: string;
+    'due_time'?: string | null;
     /**
-    * The duration of the activity
+    * The duration of the activity, in H:MM format, for example 1:30.
     * @type {string}
     */
-    'duration'?: string;
+    'duration'?: string | null;
     /**
     * Whether the activity marks the assignee as busy or not in their calendar
     * @type {boolean}
     */
-    'busy'?: boolean;
+    'busy'?: boolean | null;
     /**
     * Whether the activity is marked as done or not
     * @type {boolean}
@@ -93,27 +93,27 @@ export interface AddActivityRequest {
     * 
     * @type {AddActivityRequestLocation}
     */
-    'location'?: AddActivityRequestLocation;
+    'location'?: AddActivityRequestLocation | null;
     /**
     * The participants of the activity. Use this to set the activity\'s person — a primary participant (`primary: true`) sets `person_id` on the activity.
     * @type {Array<AddActivityRequestParticipantsInner>}
     */
-    'participants'?: Array<AddActivityRequestParticipantsInner>;
+    'participants'?: Array<AddActivityRequestParticipantsInner> | null;
     /**
     * The attendees of the activity
     * @type {Array<AddActivityRequestAttendeesInner>}
     */
-    'attendees'?: Array<AddActivityRequestAttendeesInner>;
+    'attendees'?: Array<AddActivityRequestAttendeesInner> | null;
     /**
     * The public description of the activity
     * @type {string}
     */
-    'public_description'?: string;
+    'public_description'?: string | null;
     /**
     * The priority of the activity. Mappable to a specific string using activityFields API.
     * @type {number}
     */
-    'priority'?: number;
+    'priority'?: number | null;
     /**
     * The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
     * @type {number}
@@ -123,6 +123,11 @@ export interface AddActivityRequest {
     * The note of the activity
     * @type {string}
     */
-    'note'?: string;
+    'note'?: string | null;
+    /**
+    * The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\'s fields endpoint (for example `GET /api/v2/dealFields`). Unknown keys are rejected. To clear a value, set it to `null`.  The value format depends on the field type. Formats for the common types (`time` and `timerange` fields aren\'t covered here):  - `varchar`, `varchar_auto` and `phone`: a non-empty string of up to 255 characters. - `text`: a non-empty string of up to 65,535 characters. - `double`: a number, not a numeric string. - `monetary`: an object with a numeric `value` (required) and an optional `currency` code, for example `{ \"value\": 1500, \"currency\": \"USD\" }`. A plain number is rejected. - `enum`: one option ID (an integer), not the option label. - `set`: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send `null`, not `[]`. - `address`: an object with `value`, the full address as a string. Optional components such as `country` or `postal_code` are rejected unless `value` is sent too. - `date`: a string in `YYYY-MM-DD` format. - `daterange`: an object `{ \"value\": \"YYYY-MM-DD\", \"until\": \"YYYY-MM-DD\" }`. - `user`, `people` and `org`: the integer ID of an existing user, person or organization.  Option IDs are the `id` values in the field\'s `options`, as returned by the fields endpoint.
+    * @type {{ [key: string]: any | undefined; }}
+    */
+    'custom_fields'?: { [key: string]: any | undefined; };
 }
 

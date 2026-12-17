@@ -39,6 +39,6 @@ export interface ProjectAllOf2 {
     * The archived date and time of the project in UTC. Format: YYYY-MM-DD HH:MM:SS. If not archived then \'null\'.
     * @type {string}
     */
-    'archive_time'?: string;
+    'archive_time'?: string | null;
 }
 

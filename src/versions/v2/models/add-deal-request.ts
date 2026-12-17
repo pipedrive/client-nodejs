@@ -29,7 +29,7 @@ export interface AddDealRequest {
     * The ID of the user who owns the deal
     * @type {number}
     */
-    'owner_id'?: number;
+    'owner_id'?: number | null;
     /**
     * The ID of the person linked to the deal
     * @type {number}
@@ -44,12 +44,12 @@ export interface AddDealRequest {
     * The ID of the pipeline associated with the deal
     * @type {number}
     */
-    'pipeline_id'?: number;
+    'pipeline_id'?: number | null;
     /**
     * The ID of the deal stage
     * @type {number}
     */
-    'stage_id'?: number;
+    'stage_id'?: number | null;
     /**
     * The value of the deal
     * @type {number}
@@ -59,14 +59,14 @@ export interface AddDealRequest {
     * The currency associated with the deal
     * @type {string}
     */
-    'currency'?: string;
+    'currency'?: string | null;
     /**
     * Whether the deal is archived or not
     * @type {boolean}
     */
-    'is_archived'?: boolean;
+    'is_archived'?: boolean | null;
     /**
-    * The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.
+    * The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.
     * @type {string}
     */
     'archive_time'?: string | null;
@@ -74,47 +74,47 @@ export interface AddDealRequest {
     * The status of the deal
     * @type {string}
     */
-    'status'?: string;
+    'status'?: AddDealRequestStatusConst | null;
     /**
     * The success probability percentage of the deal
     * @type {number}
     */
-    'probability'?: number;
+    'probability'?: number | null;
     /**
     * The reason for losing the deal. Can only be set if deal status is lost.
     * @type {string}
     */
-    'lost_reason'?: string;
+    'lost_reason'?: string | null;
     /**
     * The visibility of the deal
     * @type {number}
     */
-    'visible_to'?: number;
+    'visible_to'?: number | null;
     /**
-    * The date and time of closing the deal. Can only be set if deal status is won or lost.
+    * The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
-    'close_time'?: string;
+    'close_time'?: string | null;
     /**
-    * The date and time of changing the deal status as won. Can only be set if deal status is won.
+    * The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
-    'won_time'?: string;
+    'won_time'?: string | null;
     /**
-    * The date and time of changing the deal status as lost. Can only be set if deal status is lost.
+    * The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
     * @type {string}
     */
-    'lost_time'?: string;
+    'lost_time'?: string | null;
     /**
     * The expected close date of the deal
     * @type {string}
     */
-    'expected_close_date'?: string;
+    'expected_close_date'?: string | null;
     /**
     * The IDs of labels assigned to the deal
     * @type {Array<number>}
     */
-    'label_ids'?: Array<number>;
+    'label_ids'?: Array<number> | null;
     /**
     * The ID of Marketing channel this deal was created from. Provided value must be one of the channels configured for your company. You can fetch allowed values with <a href=\"https://developers.pipedrive.com/docs/api/v1/DealFields#getDealField\" target=\"_blank\" rel=\"noopener noreferrer\">GET /v1/dealFields</a>.
     * @type {number}
@@ -131,9 +131,18 @@ export interface AddDealRequest {
     */
     'origin_id'?: string | null;
     /**
-    * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
+    * The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\'s fields endpoint (for example `GET /api/v2/dealFields`). Unknown keys are rejected. To clear a value, set it to `null`.  The value format depends on the field type. Formats for the common types (`time` and `timerange` fields aren\'t covered here):  - `varchar`, `varchar_auto` and `phone`: a non-empty string of up to 255 characters. - `text`: a non-empty string of up to 65,535 characters. - `double`: a number, not a numeric string. - `monetary`: an object with a numeric `value` (required) and an optional `currency` code, for example `{ \"value\": 1500, \"currency\": \"USD\" }`. A plain number is rejected. - `enum`: one option ID (an integer), not the option label. - `set`: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send `null`, not `[]`. - `address`: an object with `value`, the full address as a string. Optional components such as `country` or `postal_code` are rejected unless `value` is sent too. - `date`: a string in `YYYY-MM-DD` format. - `daterange`: an object `{ \"value\": \"YYYY-MM-DD\", \"until\": \"YYYY-MM-DD\" }`. - `user`, `people` and `org`: the integer ID of an existing user, person or organization.  Option IDs are the `id` values in the field\'s `options`, as returned by the fields endpoint.
     * @type {{ [key: string]: any | undefined; }}
     */
     'custom_fields'?: { [key: string]: any | undefined; };
 }
+
+                export const AddDealRequestStatusConst = {
+                        open: 'open',
+                        won: 'won',
+                        lost: 'lost'
+                } as const;
+
+                export type AddDealRequestStatusConst = typeof AddDealRequestStatusConst[keyof typeof AddDealRequestStatusConst];
+
 

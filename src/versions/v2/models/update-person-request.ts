@@ -15,9 +15,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { PersonItemAddress } from './person-item-address';
-// May contain unused imports in some cases
-// @ts-ignore
 import { PersonItemEmail } from './person-item-email';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -25,6 +22,9 @@ import { PersonItemIm } from './person-item-im';
 // May contain unused imports in some cases
 // @ts-ignore
 import { PersonItemPhone } from './person-item-phone';
+// May contain unused imports in some cases
+// @ts-ignore
+import { UpdatePersonItemAddress } from './update-person-item-address';
 
 /**
 * 
@@ -33,10 +33,20 @@ import { PersonItemPhone } from './person-item-phone';
 */
 export interface UpdatePersonRequest {
     /**
-    * The name of the person
+    * The name of the person. Cannot be combined with `first_name` or `last_name`.
     * @type {string}
     */
     'name'?: string;
+    /**
+    * The first name of the person. Cannot be combined with `name`. If sent without `last_name`, the person\'s current last name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'first_name'?: string;
+    /**
+    * The last name of the person. Cannot be combined with `name`. If sent without `first_name`, the person\'s current first name is kept. The value is saved as given, without automatic name splitting.
+    * @type {string}
+    */
+    'last_name'?: string;
     /**
     * The ID of the user who owns the person
     * @type {number}
@@ -46,7 +56,7 @@ export interface UpdatePersonRequest {
     * The ID of the organization linked to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The emails of the person
     * @type {Array<PersonItemEmail>}
@@ -69,9 +79,9 @@ export interface UpdatePersonRequest {
     'label_ids'?: Array<number>;
     /**
     * 
-    * @type {PersonItemAddress}
+    * @type {UpdatePersonItemAddress}
     */
-    'postal_address'?: PersonItemAddress | null;
+    'postal_address'?: UpdatePersonItemAddress;
     /**
     * Contact sync notes of the person, maximum 10 000 characters. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.
     * @type {string}
@@ -108,7 +118,7 @@ export interface UpdatePersonRequest {
     */
     'track_click'?: UpdatePersonRequestTrackClickConst;
     /**
-    * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
+    * The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\'s fields endpoint (for example `GET /api/v2/dealFields`). Unknown keys are rejected. To clear a value, set it to `null`.  The value format depends on the field type. Formats for the common types (`time` and `timerange` fields aren\'t covered here):  - `varchar`, `varchar_auto` and `phone`: a non-empty string of up to 255 characters. - `text`: a non-empty string of up to 65,535 characters. - `double`: a number, not a numeric string. - `monetary`: an object with a numeric `value` (required) and an optional `currency` code, for example `{ \"value\": 1500, \"currency\": \"USD\" }`. A plain number is rejected. - `enum`: one option ID (an integer), not the option label. - `set`: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send `null`, not `[]`. - `address`: an object with `value`, the full address as a string. Optional components such as `country` or `postal_code` are rejected unless `value` is sent too. - `date`: a string in `YYYY-MM-DD` format. - `daterange`: an object `{ \"value\": \"YYYY-MM-DD\", \"until\": \"YYYY-MM-DD\" }`. - `user`, `people` and `org`: the integer ID of an existing user, person or organization.  Option IDs are the `id` values in the field\'s `options`, as returned by the fields endpoint.
     * @type {{ [key: string]: any | undefined; }}
     */
     'custom_fields'?: { [key: string]: any | undefined; };

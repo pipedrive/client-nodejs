@@ -369,7 +369,7 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
          * @param {string} [sort] The field names and sorting mode separated by a comma (&#x60;field_name_1 ASC&#x60;, &#x60;field_name_2 DESC&#x60;). Only first-level field keys are supported (no nested keys). Supported fields: &#x60;id&#x60;, &#x60;user_id&#x60;, &#x60;deal_id&#x60;, &#x60;person_id&#x60;, &#x60;org_id&#x60;, &#x60;content&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;.
          * @param {string} [start_date] The date in format of YYYY-MM-DD from which notes to fetch
          * @param {string} [end_date] The date in format of YYYY-MM-DD until which notes to fetch to
-         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.
+         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
          * @param {0 | 1} [pinned_to_lead_flag] If set, the results are filtered by note to lead pinning state
          * @param {0 | 1} [pinned_to_deal_flag] If set, the results are filtered by note to deal pinning state
          * @param {0 | 1} [pinned_to_organization_flag] If set, the results are filtered by note to organization pinning state
@@ -776,7 +776,7 @@ export const NotesApiFp = function(configuration?: Configuration) {
          * @param {string} [sort] The field names and sorting mode separated by a comma (&#x60;field_name_1 ASC&#x60;, &#x60;field_name_2 DESC&#x60;). Only first-level field keys are supported (no nested keys). Supported fields: &#x60;id&#x60;, &#x60;user_id&#x60;, &#x60;deal_id&#x60;, &#x60;person_id&#x60;, &#x60;org_id&#x60;, &#x60;content&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;.
          * @param {string} [start_date] The date in format of YYYY-MM-DD from which notes to fetch
          * @param {string} [end_date] The date in format of YYYY-MM-DD until which notes to fetch to
-         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.
+         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
          * @param {0 | 1} [pinned_to_lead_flag] If set, the results are filtered by note to lead pinning state
          * @param {0 | 1} [pinned_to_deal_flag] If set, the results are filtered by note to deal pinning state
          * @param {0 | 1} [pinned_to_organization_flag] If set, the results are filtered by note to organization pinning state
@@ -805,7 +805,7 @@ export const NotesApiFp = function(configuration?: Configuration) {
          * @param {string} [sort] The field names and sorting mode separated by a comma (&#x60;field_name_1 ASC&#x60;, &#x60;field_name_2 DESC&#x60;). Only first-level field keys are supported (no nested keys). Supported fields: &#x60;id&#x60;, &#x60;user_id&#x60;, &#x60;deal_id&#x60;, &#x60;person_id&#x60;, &#x60;org_id&#x60;, &#x60;content&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;.
          * @param {string} [start_date] The date in format of YYYY-MM-DD from which notes to fetch
          * @param {string} [end_date] The date in format of YYYY-MM-DD until which notes to fetch to
-         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.
+         * @param {string} [updated_since] If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
          * @param {0 | 1} [pinned_to_lead_flag] If set, the results are filtered by note to lead pinning state
          * @param {0 | 1} [pinned_to_deal_flag] If set, the results are filtered by note to deal pinning state
          * @param {0 | 1} [pinned_to_organization_flag] If set, the results are filtered by note to organization pinning state
@@ -1236,7 +1236,7 @@ export interface NotesApiGetNotesRequest {
     readonly end_date?: string
 
     /**
-     * If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.
+     * If set, only notes with an &#x60;update_time&#x60; later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.
      * @type {string}
      * @memberof NotesApiGetNotes
      */

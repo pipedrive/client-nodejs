@@ -61,7 +61,7 @@ export interface Person {
     * The ID of the organization linked to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The creation date and time of the person
     * @type {string}
@@ -111,7 +111,7 @@ export interface Person {
     * Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company
     * @type {string}
     */
-    'notes'?: string;
+    'notes'?: string | null;
     /**
     * The instant messaging accounts of the person, included if contact sync is enabled for the company
     * @type {Array<PersonItemIm>}
@@ -121,12 +121,12 @@ export interface Person {
     * The birthday of the person, included if contact sync is enabled for the company
     * @type {string}
     */
-    'birthday'?: string;
+    'birthday'?: string | null;
     /**
     * The job title of the person, included if contact sync is enabled for the company
     * @type {string}
     */
-    'job_title'?: string;
+    'job_title'?: string | null;
     /**
     * The email open tracking consent of the person, included if the company has the Email tracking consent setting enabled
     * @type {string}

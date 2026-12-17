@@ -34,7 +34,7 @@ export interface ActivityCollectionResponseObjectAllOf1 {
     * The subject of the activity
     * @type {string}
     */
-    'subject': string;
+    'subject': string | null;
     /**
     * The type of the activity. This is in correlation with the `key_string` parameter of ActivityTypes.
     * @type {string}
@@ -59,17 +59,17 @@ export interface ActivityCollectionResponseObjectAllOf1 {
     * The ID of the Marketplace app, which is connected to this activity
     * @type {string}
     */
-    'conference_meeting_client': string;
+    'conference_meeting_client': string | null;
     /**
     * The link to join the meeting which is associated with this activity
     * @type {string}
     */
-    'conference_meeting_url': string;
+    'conference_meeting_url': string | null;
     /**
     * The meeting ID of the meeting provider (Zoom, MS Teams etc.) that is associated with this activity
     * @type {string}
     */
-    'conference_meeting_id': string;
+    'conference_meeting_id': string | null;
     /**
     * The creation date and time of the activity in UTC. Format: YYYY-MM-DD HH:MM:SS.
     * @type {string}
@@ -94,61 +94,61 @@ export interface ActivityCollectionResponseObjectAllOf1 {
     * The ID of the user who was the last to update this activity
     * @type {number}
     */
-    'update_user_id': number;
+    'update_user_id': number | null;
     /**
     * The timezone the activity was created in an external calendar
     * @type {string}
     */
-    'source_timezone': string;
+    'source_timezone': string | null;
     /**
     * A subfield of the location field. Indicates apartment/suite number.
     * @type {string}
     */
-    'location_subpremise': string;
+    'location_subpremise': string | null;
     /**
     * A subfield of the location field. Indicates house number.
     * @type {string}
     */
-    'location_street_number': string;
+    'location_street_number': string | null;
     /**
     * A subfield of the location field. Indicates street name.
     * @type {string}
     */
-    'location_route': string;
+    'location_route': string | null;
     /**
     * A subfield of the location field. Indicates district/sublocality.
     * @type {string}
     */
-    'location_sublocality': string;
+    'location_sublocality': string | null;
     /**
     * A subfield of the location field. Indicates city/town/village/locality.
     * @type {string}
     */
-    'location_locality': string;
+    'location_locality': string | null;
     /**
     * A subfield of the location field. Indicates state/county.
     * @type {string}
     */
-    'location_admin_area_level_1': string;
+    'location_admin_area_level_1': string | null;
     /**
     * A subfield of the location field. Indicates region.
     * @type {string}
     */
-    'location_admin_area_level_2': string;
+    'location_admin_area_level_2': string | null;
     /**
     * A subfield of the location field. Indicates country.
     * @type {string}
     */
-    'location_country': string;
+    'location_country': string | null;
     /**
     * A subfield of the location field. Indicates ZIP/postal code.
     * @type {string}
     */
-    'location_postal_code': string;
+    'location_postal_code': string | null;
     /**
     * A subfield of the location field. Indicates full/combined address.
     * @type {string}
     */
-    'location_formatted_address': string;
+    'location_formatted_address': string | null;
 }
 
