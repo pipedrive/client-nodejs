@@ -29,7 +29,7 @@ export interface ActivityAllOf {
     * The note of the activity (HTML format)
     * @type {string}
     */
-    'note': string;
+    'note': string | null;
     /**
     * Whether the activity is done or not
     * @type {boolean}
@@ -39,7 +39,7 @@ export interface ActivityAllOf {
     * The subject of the activity
     * @type {string}
     */
-    'subject': string;
+    'subject': string | null;
     /**
     * The type of the activity. This is in correlation with the `key_string` parameter of ActivityTypes.
     * @type {string}
@@ -74,27 +74,27 @@ export interface ActivityAllOf {
     * If the activity references some other object, it is indicated here. For example, value `Salesphone` refers to activities created with Caller.
     * @type {string}
     */
-    'reference_type': string;
+    'reference_type': string | null;
     /**
     * Together with the `reference_type`, gives the ID of the other object
     * @type {number}
     */
-    'reference_id': number;
+    'reference_id': number | null;
     /**
     * The ID of the Marketplace app, which is connected to this activity
     * @type {string}
     */
-    'conference_meeting_client': string;
+    'conference_meeting_client': string | null;
     /**
     * The link to join the meeting which is associated with this activity
     * @type {string}
     */
-    'conference_meeting_url': string;
+    'conference_meeting_url': string | null;
     /**
     * The meeting ID of the meeting provider (Zoom, MS Teams etc.) that is associated with this activity
     * @type {string}
     */
-    'conference_meeting_id': string;
+    'conference_meeting_id': string | null;
     /**
     * The creation date and time of the activity in UTC. Format: YYYY-MM-DD HH:MM:SS.
     * @type {string}
@@ -109,17 +109,17 @@ export interface ActivityAllOf {
     * The date and time of latest notifications sent about this activity to the participants or the attendees of this activity
     * @type {string}
     */
-    'last_notification_time': string;
+    'last_notification_time': string | null;
     /**
     * The ID of the user who triggered the sending of the latest notifications about this activity to the participants or the attendees of this activity
     * @type {number}
     */
-    'last_notification_user_id': number;
+    'last_notification_user_id': number | null;
     /**
     * The ID of the language the notifications are sent in
     * @type {number}
     */
-    'notification_language_id': number;
+    'notification_language_id': number | null;
     /**
     * Whether the activity is active or not
     * @type {boolean}
@@ -134,7 +134,7 @@ export interface ActivityAllOf {
     * The ID of the user who was the last to update this activity
     * @type {number}
     */
-    'update_user_id': number;
+    'update_user_id': number | null;
     /**
     * For the activity which syncs to Google calendar, this is the Google event ID. NB! This field is related to old Google calendar sync and will be deprecated soon.
     * @type {string}
@@ -154,27 +154,27 @@ export interface ActivityAllOf {
     * For activities that sync to an external calendar, this setting indicates if the activity syncs with context (what are the deals, persons, organizations this activity is related to)
     * @type {string}
     */
-    'calendar_sync_include_context': string;
+    'calendar_sync_include_context': string | null;
     /**
     * The timezone the activity was created in an external calendar
     * @type {string}
     */
-    'source_timezone': string;
+    'source_timezone': string | null;
     /**
     * The rule for the recurrence of the activity. Is important for activities synced into Pipedrive from an external calendar. Example: \"RRULE:FREQ=WEEKLY;BYDAY=WE\"
     * @type {string}
     */
-    'rec_rule': string;
+    'rec_rule': string | null;
     /**
     * Additional rules for the recurrence of the activity, extend the `rec_rule`. Is important for activities synced into Pipedrive from an external calendar.
     * @type {string}
     */
-    'rec_rule_extension': string;
+    'rec_rule_extension': string | null;
     /**
     * The ID of parent activity for a recurrent activity if the current activity is an exception to recurrence rules
     * @type {number}
     */
-    'rec_master_activity_id': number;
+    'rec_master_activity_id': number | null;
     /**
     * The list of recurring activity instances. It is in a structure as follows: `[{due_date: \"2020-06-24\", due_time: \"10:00:00\"}]`
     * @type {Array<object>}
@@ -239,17 +239,17 @@ export interface ActivityAllOf {
     * The name of the organization this activity is associated with
     * @type {string}
     */
-    'org_name': string;
+    'org_name': string | null;
     /**
     * The name of the person this activity is associated with
     * @type {string}
     */
-    'person_name': string;
+    'person_name': string | null;
     /**
     * The name of the deal this activity is associated with
     * @type {string}
     */
-    'deal_title': string;
+    'deal_title': string | null;
     /**
     * The name of the user this activity is owned by
     * @type {string}
