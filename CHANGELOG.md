@@ -8,6 +8,12 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
 
 ## [Unreleased]
 
+## [38.2.0] - 2026-12-17
+### Added
+- Documented the `first_name` and `last_name` body parameters for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. Neither endpoint accepts them together with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Separate first and last names are saved as given, without automatic name splitting.
+### Changed
+- `name` is no longer marked as required in the `POST /api/v2/persons` request body, because `first_name` and `last_name` can be sent instead.
+
 ## [38.1.0] - 2026-12-17
 ### Fixed
 - Fixed the v2 Deals schemas to match real API behavior:
@@ -1462,7 +1468,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v38.1.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v38.2.0...HEAD
+[38.2.0]: https://github.com/pipedrive/api-docs/compare/v38.1.0...v38.2.0
 [38.1.0]: https://github.com/pipedrive/api-docs/compare/v38.0.0...v38.1.0
 [38.0.0]: https://github.com/pipedrive/api-docs/compare/v37.0.0...v38.0.0
 [37.0.0]: https://github.com/pipedrive/api-docs/compare/v36.4.0...v37.0.0
