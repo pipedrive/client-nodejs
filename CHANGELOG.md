@@ -12,6 +12,20 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
 ### Changed
 - `name` is no longer marked as required in the `POST /api/v2/persons` request body, because `first_name` and `last_name` can be sent instead.
 
+## [38.1.0] - 2026-12-17
+### Fixed
+- Fixed the v2 Deals schemas to match real API behavior:
+  - Changed `probability` from `number` to `integer` in `deals` endpoints
+  - Marked optional fields as nullable in the `POST /api/v2/deals` request body: `owner_id`, `pipeline_id`, `stage_id`, `currency`, `is_archived`, `status`, `probability`, `lost_reason`, `visible_to`, `close_time`, `won_time`, `lost_time`, `expected_close_date`, and `label_ids`
+
+## [38.0.0] - 2026-12-17
+### Added
+- Documented activity custom fields in the v2 Activities API:
+  - `custom_fields` object in the request bodies of `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` and in activity responses
+  - `custom_fields` and `include_option_labels` query parameters on `GET /api/v2/activities` and `GET /api/v2/activities/{id}`
+  - `ui_visibility.show_in_activity_types` (availability of a custom field per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`
+- Documented the `required_on_creation` and `required_on_completion` rules (per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`. They are returned when requested via the `include_fields` query parameter.
+
 ## [37.0.0] - 2026-11-25
 ### Added
 - Documented new `track_open` and `track_click` fields on the Person object (enum: `no_preference_set`, `consent_given`, `consent_declined`). They are returned and accepted only if the company has the "Email tracking consent" setting enabled.
@@ -1452,7 +1466,9 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v37.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v38.1.0...HEAD
+[38.1.0]: https://github.com/pipedrive/api-docs/compare/v38.0.0...v38.1.0
+[38.0.0]: https://github.com/pipedrive/api-docs/compare/v37.0.0...v38.0.0
 [37.0.0]: https://github.com/pipedrive/api-docs/compare/v36.4.0...v37.0.0
 [36.4.0]: https://github.com/pipedrive/api-docs/compare/v36.3.1...v36.4.0
 [36.3.1]: https://github.com/pipedrive/api-docs/compare/v36.3.0...v36.3.1
