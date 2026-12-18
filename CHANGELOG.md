@@ -7,6 +7,8 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+
+## [41.0.0] - 2026-12-18
 ### Changed
 - Breaking: request schemas now match the limits the API already enforces, so values the API rejected with a 400 now fail SDK validation or typing instead:
   - `status` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies is an enum of `open`, `won` and `lost` instead of a free string, so the Node.js SDK types it as a string union
@@ -1521,7 +1523,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v40.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v41.0.0...HEAD
+[41.0.0]: https://github.com/pipedrive/api-docs/compare/v40.0.0...v41.0.0
 [40.0.0]: https://github.com/pipedrive/api-docs/compare/v39.0.0...v40.0.0
 [39.0.0]: https://github.com/pipedrive/api-docs/compare/v38.2.0...v39.0.0
 [38.2.0]: https://github.com/pipedrive/api-docs/compare/v38.1.0...v38.2.0
