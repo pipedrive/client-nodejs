@@ -13,6 +13,94 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
   - `postal_address` in the `PATCH /api/v2/persons/{id}` request body
 - The `address` and `postal_address` descriptions of those request bodies now say to send an empty object `{}` to clear the address. Responses and the `POST` request bodies are unchanged
 
+## [42.1.0] - 2026-12-18
+### Added
+- Added `update_user_id` field to the activity object returned by `GET /api/v2/activities`, `GET /api/v2/activities/{id}`, `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}`. It is the ID of the user who last updated the activity and can be `null`
+
+## [42.0.0] - 2026-12-18
+### Added
+- Added the `converted` query parameter to `GET /v1/leads` and `GET /v1/leads/archived` to also return leads that were converted to a deal
+- Added the `deal_id` field (the deal the lead was converted to, `null` unless converted) to lead responses of `GET /v1/leads`, `GET /v1/leads/archived`, `POST /v1/leads`, `GET /v1/leads/{id}` and `PATCH /v1/leads/{id}`
+
+## [41.0.1] - 2026-12-18
+### Fixed
+- The `custom_fields` query parameter description of v2 deals, activities, persons, organizations and products endpoints no longer lists placeholder examples, which callers were copying into requests. It now says only existing custom field keys are accepted and to omit the parameter to get all custom fields
+
+## [41.0.0] - 2026-12-18
+### Changed
+- Breaking: request schemas now match the limits the API already enforces, so values the API rejected with a 400 now fail SDK validation or typing instead:
+  - `status` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies is an enum of `open`, `won` and `lost` instead of a free string, so the Node.js SDK types it as a string union
+  - `probability` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies is limited to 0-100, `title` to 1-255 characters and `lost_reason` to 255 characters
+  - In the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies: `subject` is limited to 1-255 characters, `note` to 1-100000, `public_description` to 10000, `lead_id` to exactly 36 characters, `due_time` must be `H:MM` or `HH:MM` (hour 0-23), `duration` must be `H:MM` (up to 4 hour digits), and `owner_id`, `deal_id`, `org_id`, `project_id`, `priority` and `outcome` must be positive
+  - `org_id` in the `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}` request bodies and `owner_id` of `GET /api/v2/activities` must be positive
+  - `term` of the v2 search endpoints must have at least 1 character, and `person_id` and `organization_id` of `GET /api/v2/deals/search`, `GET /api/v2/leads/search`, `GET /api/v2/persons/search` and `GET /api/v2/projects/search` must be positive
+- Breaking (TypeScript): request fields that the API accepts `null` for are now marked `nullable: true`, so the Node.js SDK types them `T | null`:
+  - `subject`, `deal_id`, `lead_id`, `org_id`, `project_id`, `due_time`, `duration`, `busy`, `location`, `participants`, `attendees`, `public_description`, `note` and `priority` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies
+  - `probability` in the `PATCH /api/v2/deals/{id}` request body
+  - `org_id` in the `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}` request bodies
+### Added
+- `next_activity_date` is accepted in `include_fields` of `GET /api/v2/deals`, `GET /api/v2/deals/archived` and `GET /api/v2/deals/{id}`
+### Fixed
+- Removed the `maxLength: 100` of `term` in `GET /api/v2/itemSearch/field`; the search service sets no maximum for it
+- Clarified parameter formats and limits that callers often get wrong (descriptions only):
+  - `updated_since` and `updated_until` in `GET /api/v2/deals`, `GET /api/v2/deals/archived`, `GET /api/v2/activities`, `GET /api/v2/persons` and `GET /api/v2/organizations`, and `updated_since` in `GET /v1/notes`, must be RFC3339 without fractional seconds, e.g. `2025-01-01T10:20:00Z`
+  - `archive_time`, `close_time`, `won_time` and `lost_time` in the `POST /api/v2/deals` and `PATCH /api/v2/deals/{id}` request bodies use the same RFC3339 format; `archive_time` was wrongly documented as `YYYY-MM-DD HH:MM:SS`
+  - `custom_fields` query parameter of v2 deals, activities, persons, organizations and products endpoints: values must be existing custom field keys, placeholders such as `none` are rejected, and omitting it returns all custom fields
+  - `include_fields` of `GET /api/v2/deals`, `GET /api/v2/activities`, `GET /api/v2/persons` and `GET /api/v2/organizations` (and their `/{id}` endpoints) accepts only the listed extra fields; regular fields are always returned
+  - `status` of `GET /api/v2/deals` and `GET /api/v2/deals/archived` lists its allowed values; omit it to get all not deleted deals
+  - `type` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies must be an activity type `key_string`, such as `call`, not a display name
+  - `done` of `GET /api/v2/activities` takes `true` or `false`
+  - `due_time` and `duration` in the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies state their formats, `H:MM` or `HH:MM` (24-hour) and `H:MM`, in their descriptions
+  - `term` of the v2 search endpoints, except `GET /api/v2/itemSearch/field`, is limited to 100 characters
+  - `pinned_to_lead_flag`, `pinned_to_deal_flag`, `pinned_to_organization_flag`, `pinned_to_person_flag`, `pinned_to_project_flag` and `pinned_to_task_flag` in the `POST /v1/notes` and `PUT /v1/notes/{id}` request bodies pin or unpin the note and take the number `1` or `0`; they were described as results filters. There is no `pinned_flag` field
+
+## [40.0.0] - 2026-12-18
+### Added
+- Added the Deal product fields v2 API to manage the schema of deal products (products attached to deals):
+  - `GET /api/v2/dealProductFields` and `POST /api/v2/dealProductFields`
+  - `GET /api/v2/dealProductFields/{field_code}`, `PATCH /api/v2/dealProductFields/{field_code}` and `DELETE /api/v2/dealProductFields/{field_code}`
+  - `POST /api/v2/dealProductFields/{field_code}/options`, `PATCH /api/v2/dealProductFields/{field_code}/options` and `DELETE /api/v2/dealProductFields/{field_code}/options`
+- Documented deal product custom fields in the v2 Deal products API:
+  - `custom_fields` object in the request bodies of `POST /api/v2/deals/{id}/products`, `POST /api/v2/deals/{id}/products/bulk` and `PATCH /api/v2/deals/{id}/products/{product_attachment_id}` and in deal product responses
+  - `custom_fields` query parameter on `GET /api/v2/deals/{id}/products` and `GET /api/v2/deals/products`
+
+## [39.0.0] - 2026-12-17
+### Changed
+- Breaking (TypeScript): the response fields listed under Fixed are now typed `T | null` in the Node.js SDK, so TypeScript code compiled with `strictNullChecks` must handle `null` where it reads them.
+### Fixed
+- Marked response fields that can be `null` as `nullable: true` in Activities, ActivityTypes, Persons, Projects and ProjectTemplates endpoints (v1):
+  - `subject`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `update_user_id`, `source_timezone`, `deal_id`, `person_id`, `org_id`, `location`, `public_description` and all `location_*` subfields of activity items in `GET /v1/projects/{id}/activities`. `deal_id`, `person_id`, `org_id`, `location`, `public_description`, `note`, `subject`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `reference_type`, `reference_id`, `last_notification_time`, `last_notification_user_id`, `notification_language_id`, `update_user_id`, `source_timezone`, `rec_rule`, `rec_rule_extension`, `rec_master_activity_id`, `calendar_sync_include_context`, `org_name`, `person_name` and `deal_title` are nullable in activity items in `GET /v1/recents`
+  - `color` and `update_time` of activity types in `GET /v1/activityTypes`, `POST /v1/activityTypes`, `PUT /v1/activityTypes/{id}`, `DELETE /v1/activityTypes/{id}` and `GET /v1/recents`
+  - `first_name` of person items in `PUT /v1/persons/{id}/merge`, `GET /v1/deals/{id}/participants`, `POST /v1/deals/{id}/participants` and `GET /v1/recents`, and `org_id` of person items in `PUT /v1/persons/{id}/merge` and `GET /v1/recents`
+  - `description`, `start_date`, `end_date`, `labels`, `archive_time`, `deal_ids`, `org_id` and `person_id` of projects in `GET /v1/projects`, `POST /v1/projects`, `GET /v1/projects/{id}`, `PUT /v1/projects/{id}` and `POST /v1/projects/{id}/archive`. `description`, `start_date`, `end_date` and `labels` share their schema with the `POST /v1/projects` and `PUT /v1/projects/{id}` request bodies, so only they are shown as nullable there too; both requests accept `null` for them. `deal_ids`, `org_id` and `person_id` are nullable in responses only; the request bodies are unchanged for them. In the Node.js SDK, `ProjectAllOf1` is now used only by `Project` (with `deal_ids`, `org_id` and `person_id` nullable), and `AddProjectRequest` and `UpdateProjectRequest` use the new `AddProjectRequestAllOf1` type instead; their properties are unchanged
+  - `phase_id` and `group_id` of plan items in `GET /v1/projects/{id}/plan`, `PUT /v1/projects/{id}/plan/activities/{activityId}` and `PUT /v1/projects/{id}/plan/tasks/{taskId}`
+  - `description` of project templates in `GET /v1/projectTemplates` and `GET /v1/projectTemplates/{id}`
+- Marked response fields that can be `null` as `nullable: true` in Activities, Persons, Projects and ProjectTemplates endpoints (v2):
+  - `subject`, `creator_user_id`, `update_time`, `due_date`, `conference_meeting_client`, `conference_meeting_url`, `conference_meeting_id`, `public_description`, `priority`, `note` and the `name`, `status`, `person_id` and `user_id` of `attendees` in `GET /api/v2/activities`, `POST /api/v2/activities`, `GET /api/v2/activities/{id}` and `PATCH /api/v2/activities/{id}`
+  - `org_id`, `notes`, `birthday` and `job_title` in `GET /api/v2/persons`, `POST /api/v2/persons`, `GET /api/v2/persons/{id}` and `PATCH /api/v2/persons/{id}`
+  - `description`, `start_date` and `end_date` in `GET /api/v2/projects`, `POST /api/v2/projects`, `GET /api/v2/projects/archived`, `GET /api/v2/projects/{id}`, `PATCH /api/v2/projects/{id}` and `POST /api/v2/projects/{id}/archive`
+  - `description` in `GET /api/v2/projectTemplates` and `GET /api/v2/projectTemplates/{id}`
+
+## [38.2.0] - 2026-12-17
+### Added
+- Documented the `first_name` and `last_name` body parameters for `POST /api/v2/persons` and `PATCH /api/v2/persons/{id}`. Neither endpoint accepts them together with `name`. On `POST`, send both; one of them can be an empty string. On `PATCH`, you can send just one; the other keeps its current value. Separate first and last names are saved as given, without automatic name splitting.
+### Changed
+- `name` is no longer marked as required in the `POST /api/v2/persons` request body, because `first_name` and `last_name` can be sent instead.
+
+## [38.1.0] - 2026-12-17
+### Fixed
+- Fixed the v2 Deals schemas to match real API behavior:
+  - Changed `probability` from `number` to `integer` in `deals` endpoints
+  - Marked optional fields as nullable in the `POST /api/v2/deals` request body: `owner_id`, `pipeline_id`, `stage_id`, `currency`, `is_archived`, `status`, `probability`, `lost_reason`, `visible_to`, `close_time`, `won_time`, `lost_time`, `expected_close_date`, and `label_ids`
+
+## [38.0.0] - 2026-12-17
+### Added
+- Documented activity custom fields in the v2 Activities API:
+  - `custom_fields` object in the request bodies of `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` and in activity responses
+  - `custom_fields` and `include_option_labels` query parameters on `GET /api/v2/activities` and `GET /api/v2/activities/{id}`
+  - `ui_visibility.show_in_activity_types` (availability of a custom field per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`
+- Documented the `required_on_creation` and `required_on_completion` rules (per activity type) on `GET /api/v2/activityFields` and `GET /api/v2/activityFields/{field_code}`. They are returned when requested via the `include_fields` query parameter.
+
 ## [37.0.0] - 2026-11-25
 ### Added
 - Documented new `track_open` and `track_click` fields on the Person object (enum: `no_preference_set`, `consent_given`, `consent_declined`). They are returned and accepted only if the company has the "Email tracking consent" setting enabled.
@@ -1453,7 +1541,16 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v37.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v42.1.0...HEAD
+[42.1.0]: https://github.com/pipedrive/api-docs/compare/v42.0.0...v42.1.0
+[42.0.0]: https://github.com/pipedrive/api-docs/compare/v41.0.1...v42.0.0
+[41.0.1]: https://github.com/pipedrive/api-docs/compare/v41.0.0...v41.0.1
+[41.0.0]: https://github.com/pipedrive/api-docs/compare/v40.0.0...v41.0.0
+[40.0.0]: https://github.com/pipedrive/api-docs/compare/v39.0.0...v40.0.0
+[39.0.0]: https://github.com/pipedrive/api-docs/compare/v38.2.0...v39.0.0
+[38.2.0]: https://github.com/pipedrive/api-docs/compare/v38.1.0...v38.2.0
+[38.1.0]: https://github.com/pipedrive/api-docs/compare/v38.0.0...v38.1.0
+[38.0.0]: https://github.com/pipedrive/api-docs/compare/v37.0.0...v38.0.0
 [37.0.0]: https://github.com/pipedrive/api-docs/compare/v36.4.0...v37.0.0
 [36.4.0]: https://github.com/pipedrive/api-docs/compare/v36.3.1...v36.4.0
 [36.3.1]: https://github.com/pipedrive/api-docs/compare/v36.3.0...v36.3.1
