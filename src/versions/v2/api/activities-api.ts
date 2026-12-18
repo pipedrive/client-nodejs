@@ -133,7 +133,7 @@ export const ActivitiesApiAxiosParamCreator = function (configuration?: Configur
          * @param {'id' | 'update_time' | 'add_time' | 'due_date'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
@@ -244,7 +244,7 @@ export const ActivitiesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Get details of an activity
          * @param {number} id The ID of the activity
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
 
          * @throws {RequiredError}
@@ -411,7 +411,7 @@ export const ActivitiesApiFp = function(configuration?: Configuration) {
          * @param {'id' | 'update_time' | 'add_time' | 'due_date'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
@@ -438,7 +438,7 @@ export const ActivitiesApiFp = function(configuration?: Configuration) {
          * @param {'id' | 'update_time' | 'add_time' | 'due_date'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;update_time&#x60;, &#x60;add_time&#x60;, &#x60;due_date&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
@@ -454,7 +454,7 @@ export const ActivitiesApiFp = function(configuration?: Configuration) {
          * @summary Get details of an activity
          * @param {number} id The ID of the activity
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
 
          * @throws {RequiredError}
@@ -468,7 +468,7 @@ export const ActivitiesApiFp = function(configuration?: Configuration) {
          * @summary Get details of an activity
          * @param {number} id The ID of the activity
          * @param {Set<'attendees'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {boolean} [include_option_labels] When provided with a \&#39;true\&#39; value, single option and multiple option custom fields values contain objects in the form of \&#39;{ id: number, label: string }\&#39; instead of plain id
 
          * @throws {RequiredError}
@@ -705,7 +705,7 @@ export interface ActivitiesApiGetActivitiesRequest {
     readonly include_fields?: Set<'attendees'>
 
     /**
-     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
      * @type {Set<string>}
      * @memberof ActivitiesApiGetActivities
      */
@@ -754,7 +754,7 @@ export interface ActivitiesApiGetActivityRequest {
     readonly include_fields?: Set<'attendees'>
 
     /**
-     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
      * @type {Set<string>}
      * @memberof ActivitiesApiGetActivity
      */

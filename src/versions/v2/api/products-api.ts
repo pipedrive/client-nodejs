@@ -653,7 +653,7 @@ export const ProductsApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Get all products
          * @param {number} [owner_id] If supplied, only products owned by the given user will be returned
          * @param {Set<number>} [ids] Optional comma separated array of up to 100 entity ids to fetch. If filter_id is provided, this is ignored. If any of the requested entities do not exist or are not visible, they are not included in the response.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {number} [filter_id] The ID of the filter to use
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
@@ -1319,7 +1319,7 @@ export const ProductsApiFp = function(configuration?: Configuration) {
          * @summary Get all products
          * @param {number} [owner_id] If supplied, only products owned by the given user will be returned
          * @param {Set<number>} [ids] Optional comma separated array of up to 100 entity ids to fetch. If filter_id is provided, this is ignored. If any of the requested entities do not exist or are not visible, they are not included in the response.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {number} [filter_id] The ID of the filter to use
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
@@ -1338,7 +1338,7 @@ export const ProductsApiFp = function(configuration?: Configuration) {
          * @summary Get all products
          * @param {number} [owner_id] If supplied, only products owned by the given user will be returned
          * @param {Set<number>} [ids] Optional comma separated array of up to 100 entity ids to fetch. If filter_id is provided, this is ignored. If any of the requested entities do not exist or are not visible, they are not included in the response.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
          * @param {number} [filter_id] The ID of the filter to use
          * @param {string} [cursor] For pagination, the marker (an opaque string value) representing the first item on the next page
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
@@ -2015,7 +2015,7 @@ export interface ProductsApiGetProductsRequest {
     readonly ids?: Set<number>
 
     /**
-     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
      * @type {Set<string>}
      * @memberof ProductsApiGetProducts
      */

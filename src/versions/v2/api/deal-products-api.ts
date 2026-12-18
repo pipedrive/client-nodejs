@@ -232,7 +232,7 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -298,7 +298,7 @@ export const DealProductsApiAxiosParamCreator = function (configuration?: Config
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -523,7 +523,7 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -539,7 +539,7 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -555,7 +555,7 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -571,7 +571,7 @@ export const DealProductsApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.
          * @param {'id' | 'deal_id' | 'add_time' | 'update_time' | 'order_nr'} [sort_by] The field to sort by. Supported fields: &#x60;id&#x60;, &#x60;deal_id&#x60;, &#x60;add_time&#x60;, &#x60;update_time&#x60;, &#x60;order_nr&#x60;.
          * @param {'asc' | 'desc'} [sort_direction] The sorting direction. Supported values: &#x60;asc&#x60;, &#x60;desc&#x60;.
-         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+         * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
 
          * @throws {RequiredError}
          */
@@ -835,7 +835,7 @@ export interface DealProductsApiGetDealProductsRequest {
     readonly sort_direction?: 'asc' | 'desc'
 
     /**
-     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
      * @type {Set<string>}
      * @memberof DealProductsApiGetDealProducts
      */
@@ -884,7 +884,7 @@ export interface DealProductsApiGetDealsProductsRequest {
     readonly sort_direction?: 'asc' | 'desc'
 
     /**
-     * Optional comma separated string array of custom field keys to include in the response. Each value must be the key (&#x60;field_code&#x60;) of an existing custom field of this entity. Placeholder values such as &#x60;x&#x60;, &#x60;none&#x60; or &#x60;__none__&#x60; are rejected. If omitted, all custom fields are returned. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.
+     * Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
      * @type {Set<string>}
      * @memberof DealProductsApiGetDealsProducts
      */
