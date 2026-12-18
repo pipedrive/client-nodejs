@@ -15,7 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import { OrganizationItemAddress } from './organization-item-address';
+import { UpdateOrganizationItemAddress } from './update-organization-item-address';
 
 /**
 * 
@@ -45,34 +45,34 @@ export interface UpdateOrganizationRequest {
     'label_ids'?: Array<number>;
     /**
     * 
-    * @type {OrganizationItemAddress}
+    * @type {UpdateOrganizationItemAddress}
     */
-    'address'?: OrganizationItemAddress | null;
+    'address'?: UpdateOrganizationItemAddress;
     /**
     * The website of the organization
     * @type {string}
     */
-    'website'?: string | null;
+    'website'?: string;
     /**
     * The LinkedIn profile URL of the organization
     * @type {string}
     */
-    'linkedin'?: string | null;
+    'linkedin'?: string;
     /**
     * The industry the organization belongs to
     * @type {number}
     */
-    'industry'?: number | null;
+    'industry'?: number;
     /**
     * The annual revenue of the organization
     * @type {number}
     */
-    'annual_revenue'?: number | null;
+    'annual_revenue'?: number;
     /**
     * The number of employees in the organization
     * @type {number}
     */
-    'employee_count'?: number | null;
+    'employee_count'?: number;
     /**
     * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
     * @type {{ [key: string]: any | undefined; }}

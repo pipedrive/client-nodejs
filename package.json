@@ -1,6 +1,6 @@
 {
   "name": "pipedrive",
-  "version": "42.1.0",
+  "version": "43.0.0",
   "description": "Pipedrive REST client for NodeJS",
   "license": "MIT",
   "homepage": "https://developers.pipedrive.com",

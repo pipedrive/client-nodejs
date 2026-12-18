@@ -8,6 +8,13 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
 
 ## [Unreleased]
 
+## [43.0.0] - 2026-12-18
+### Changed
+- Breaking: request fields of `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` that the API already rejects `null` for with a 400 are no longer marked `nullable`, so the Node.js SDK types narrow from nullable `T | null` to non-nullable `T`:
+  - `address`, `website`, `linkedin`, `industry`, `annual_revenue` and `employee_count` in the `PATCH /api/v2/organizations/{id}` request body
+  - `postal_address` in the `PATCH /api/v2/persons/{id}` request body
+- The `address` and `postal_address` descriptions of those request bodies now say to send an empty object `{}` to clear the address. Responses and the `POST` request bodies are unchanged
+
 ## [42.1.0] - 2026-12-18
 ### Added
 - Added `update_user_id` field to the activity object returned by `GET /api/v2/activities`, `GET /api/v2/activities/{id}`, `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}`. It is the ID of the user who last updated the activity and can be `null`
@@ -1536,7 +1543,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v42.1.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v43.0.0...HEAD
+[43.0.0]: https://github.com/pipedrive/api-docs/compare/v42.1.0...v43.0.0
 [42.1.0]: https://github.com/pipedrive/api-docs/compare/v42.0.0...v42.1.0
 [42.0.0]: https://github.com/pipedrive/api-docs/compare/v41.0.1...v42.0.0
 [41.0.1]: https://github.com/pipedrive/api-docs/compare/v41.0.0...v41.0.1
