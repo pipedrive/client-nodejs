@@ -7,6 +7,8 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+
+## [42.1.0] - 2026-12-18
 ### Added
 - Added `update_user_id` field to the activity object returned by `GET /api/v2/activities`, `GET /api/v2/activities/{id}`, `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}`. It is the ID of the user who last updated the activity and can be `null`
 
@@ -1534,7 +1536,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v42.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v42.1.0...HEAD
+[42.1.0]: https://github.com/pipedrive/api-docs/compare/v42.0.0...v42.1.0
 [42.0.0]: https://github.com/pipedrive/api-docs/compare/v41.0.1...v42.0.0
 [41.0.1]: https://github.com/pipedrive/api-docs/compare/v41.0.0...v41.0.1
 [41.0.0]: https://github.com/pipedrive/api-docs/compare/v40.0.0...v41.0.0
