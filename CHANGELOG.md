@@ -7,6 +7,8 @@ The file format of it is based on [Keep a Changelog](http://keepachangelog.com/e
 For public Changelog covering all changes done to Pipedrive’s API, webhooks and app extensions platforms, see [public Changelog](https://pipedrive.readme.io/docs/changelog) with discussion area in [Developers Community](https://devcommunity.pipedrive.com/c/documentation/changelog/19).
 
 ## [Unreleased]
+
+## [42.0.0] - 2026-12-18
 ### Added
 - Added the `converted` query parameter to `GET /v1/leads` and `GET /v1/leads/archived` to also return leads that were converted to a deal
 - Added the `deal_id` field (the deal the lead was converted to, `null` unless converted) to lead responses of `GET /v1/leads`, `GET /v1/leads/archived`, `POST /v1/leads`, `GET /v1/leads/{id}` and `PATCH /v1/leads/{id}`
@@ -1530,7 +1532,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v41.0.1...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v42.0.0...HEAD
+[42.0.0]: https://github.com/pipedrive/api-docs/compare/v41.0.1...v42.0.0
 [41.0.1]: https://github.com/pipedrive/api-docs/compare/v41.0.0...v41.0.1
 [41.0.0]: https://github.com/pipedrive/api-docs/compare/v40.0.0...v41.0.0
 [40.0.0]: https://github.com/pipedrive/api-docs/compare/v39.0.0...v40.0.0
