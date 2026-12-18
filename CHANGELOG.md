@@ -8,6 +8,16 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
 
 ## [Unreleased]
 
+## [40.0.0] - 2026-12-18
+### Added
+- Added the Deal product fields v2 API to manage the schema of deal products (products attached to deals):
+  - `GET /api/v2/dealProductFields` and `POST /api/v2/dealProductFields`
+  - `GET /api/v2/dealProductFields/{field_code}`, `PATCH /api/v2/dealProductFields/{field_code}` and `DELETE /api/v2/dealProductFields/{field_code}`
+  - `POST /api/v2/dealProductFields/{field_code}/options`, `PATCH /api/v2/dealProductFields/{field_code}/options` and `DELETE /api/v2/dealProductFields/{field_code}/options`
+- Documented deal product custom fields in the v2 Deal products API:
+  - `custom_fields` object in the request bodies of `POST /api/v2/deals/{id}/products`, `POST /api/v2/deals/{id}/products/bulk` and `PATCH /api/v2/deals/{id}/products/{product_attachment_id}` and in deal product responses
+  - `custom_fields` query parameter on `GET /api/v2/deals/{id}/products` and `GET /api/v2/deals/products`
+
 ## [39.0.0] - 2026-12-17
 ### Changed
 - Breaking (TypeScript): the response fields listed under Fixed are now typed `T | null` in the Node.js SDK, so TypeScript code compiled with `strictNullChecks` must handle `null` where it reads them.
@@ -1485,7 +1495,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v39.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v40.0.0...HEAD
+[40.0.0]: https://github.com/pipedrive/api-docs/compare/v39.0.0...v40.0.0
 [39.0.0]: https://github.com/pipedrive/api-docs/compare/v38.2.0...v39.0.0
 [38.2.0]: https://github.com/pipedrive/api-docs/compare/v38.1.0...v38.2.0
 [38.1.0]: https://github.com/pipedrive/api-docs/compare/v38.0.0...v38.1.0

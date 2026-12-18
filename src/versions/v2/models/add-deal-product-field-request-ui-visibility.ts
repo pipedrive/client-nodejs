@@ -15,20 +15,17 @@
 
 
 /**
-* UI visibility settings (only included when requested via include_fields parameter)
+* UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI.
 * @export
-* @interface GetProductFields200ResponseDataInnerUiVisibility
+* @interface AddDealProductFieldRequestUiVisibility
 */
-export interface GetProductFields200ResponseDataInnerUiVisibility {
+export interface AddDealProductFieldRequestUiVisibility {
+    [key: string]: any | any;
+
     /**
-    * Whether the field is shown in the add modal
+    * Whether the field is shown in the add modal. Default is false.
     * @type {boolean}
     */
     'add_visible_flag'?: boolean;
-    /**
-    * Whether the field is shown in the details view (read-only)
-    * @type {boolean}
-    */
-    'details_visible_flag'?: boolean;
 }
 
