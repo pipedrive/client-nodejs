@@ -56,7 +56,7 @@ export interface UpdatePersonRequest {
     * The ID of the organization linked to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The emails of the person
     * @type {Array<PersonItemEmail>}

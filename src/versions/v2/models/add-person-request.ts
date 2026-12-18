@@ -56,7 +56,7 @@ export interface AddPersonRequest {
     * The ID of the organization linked to the person
     * @type {number}
     */
-    'org_id'?: number;
+    'org_id'?: number | null;
     /**
     * The creation date and time of the person
     * @type {string}
