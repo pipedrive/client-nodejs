@@ -8,6 +8,13 @@ For public Changelog covering all changes done to Pipedrive’s API, webhooks an
 
 ## [Unreleased]
 
+## [43.0.1] - 2026-12-18
+### Changed
+- The `custom_fields` description of the `POST` and `PATCH` request bodies of `/api/v2/deals`, `/api/v2/persons`, `/api/v2/organizations` and `/api/v2/activities` now lists the accepted value format per custom field type (for example an array of option IDs for `set`, an object with `value` and `currency` for `monetary`, an object with `value` for `address`, and 255 characters at most for `varchar`) and says unknown keys are rejected. Responses keep the previous description
+- The `type` description of the `POST /api/v2/activities` and `PATCH /api/v2/activities/{id}` request bodies now says it must be the case-sensitive `key_string` of an active activity type, and that deactivated types are rejected
+- The `value` description of the organization `address` and person `postal_address` objects now says to send `value` with the full address whenever you set an address, because the components are rejected without it. In the `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` request bodies it also says that an empty object `{}` clears the address instead, and that the whole address is replaced, so components left out are cleared
+- The `probability` description of the `PATCH /api/v2/deals/{id}` request body now says it can only be sent when deal probability is enabled for the deal's pipeline
+
 ## [43.0.0] - 2026-12-18
 ### Changed
 - Breaking: request fields of `PATCH /api/v2/organizations/{id}` and `PATCH /api/v2/persons/{id}` that the API already rejects `null` for with a 400 are no longer marked `nullable`, so the Node.js SDK types narrow from nullable `T | null` to non-nullable `T`:
@@ -1543,7 +1550,8 @@ Those fields will be formatted as "2020-07-13" instead of "2020-07-13T00:00:00.0
 * Fixed `GET /goal/:id/results` error handling in case when there are no existing stages connected to specified goal
 * Fixed typo in lead example response (`crrency` to `currency`)
 
-[Unreleased]: https://github.com/pipedrive/api-docs/compare/v43.0.0...HEAD
+[Unreleased]: https://github.com/pipedrive/api-docs/compare/v43.0.1...HEAD
+[43.0.1]: https://github.com/pipedrive/api-docs/compare/v43.0.0...v43.0.1
 [43.0.0]: https://github.com/pipedrive/api-docs/compare/v42.1.0...v43.0.0
 [42.1.0]: https://github.com/pipedrive/api-docs/compare/v42.0.0...v42.1.0
 [42.0.0]: https://github.com/pipedrive/api-docs/compare/v41.0.1...v42.0.0

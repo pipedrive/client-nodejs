@@ -21,7 +21,7 @@
 */
 export interface UpdatePersonItemAddress {
     /**
-    * The full address of the person
+    * The full address of the person. Send `value` with the full address whenever you set an address (to clear it, send an empty object `{}` instead); the components are optional, but they are rejected when `value` is missing or `null`. The whole address is replaced, so any component left out is cleared.
     * @type {string}
     */
     'value'?: string;

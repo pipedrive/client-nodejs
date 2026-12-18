@@ -35,7 +35,7 @@ export interface AddActivityRequest {
     */
     'subject'?: string | null;
     /**
-    * The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.
+    * The type of the activity. Must be the `key_string` of an active activity type, matched case-sensitively (key strings are lowercase, for example `call` or `meeting`), not its display name. Deactivated types (`active_flag` is `false`) are rejected. Activity types with their `key_string` and `active_flag` values are returned by `GET /v1/activityTypes`. If omitted when adding an activity, `call` is used.
     * @type {string}
     */
     'type'?: string;
@@ -125,7 +125,7 @@ export interface AddActivityRequest {
     */
     'note'?: string | null;
     /**
-    * An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.
+    * The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\'s fields endpoint (for example `GET /api/v2/dealFields`). Unknown keys are rejected. To clear a value, set it to `null`.  The value format depends on the field type. Formats for the common types (`time` and `timerange` fields aren\'t covered here):  - `varchar`, `varchar_auto` and `phone`: a non-empty string of up to 255 characters. - `text`: a non-empty string of up to 65,535 characters. - `double`: a number, not a numeric string. - `monetary`: an object with a numeric `value` (required) and an optional `currency` code, for example `{ \"value\": 1500, \"currency\": \"USD\" }`. A plain number is rejected. - `enum`: one option ID (an integer), not the option label. - `set`: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send `null`, not `[]`. - `address`: an object with `value`, the full address as a string. Optional components such as `country` or `postal_code` are rejected unless `value` is sent too. - `date`: a string in `YYYY-MM-DD` format. - `daterange`: an object `{ \"value\": \"YYYY-MM-DD\", \"until\": \"YYYY-MM-DD\" }`. - `user`, `people` and `org`: the integer ID of an existing user, person or organization.  Option IDs are the `id` values in the field\'s `options`, as returned by the fields endpoint.
     * @type {{ [key: string]: any | undefined; }}
     */
     'custom_fields'?: { [key: string]: any | undefined; };
