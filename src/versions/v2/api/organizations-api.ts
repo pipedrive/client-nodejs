@@ -136,8 +136,8 @@ export const OrganizationsApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
-         * @summary Delete a organization
+         * Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
+         * @summary Delete an organization
          * @param {number} id The ID of the organization
 
          * @throws {RequiredError}
@@ -223,7 +223,7 @@ export const OrganizationsApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * Returns the details of a specific organization.
-         * @summary Get details of a organization
+         * @summary Get details of an organization
          * @param {number} id The ID of the organization
          * @param {Set<'next_activity_id' | 'last_activity_id' | 'open_deals_count' | 'related_open_deals_count' | 'closed_deals_count' | 'related_closed_deals_count' | 'email_messages_count' | 'people_count' | 'activities_count' | 'done_activities_count' | 'undone_activities_count' | 'files_count' | 'notes_count' | 'followers_count' | 'won_deals_count' | 'related_won_deals_count' | 'lost_deals_count' | 'related_lost_deals_count' | 'smart_bcc_email'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
          * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
@@ -551,8 +551,8 @@ export const OrganizationsApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Updates the properties of a organization.
-         * @summary Update a organization
+         * Updates the properties of an organization.
+         * @summary Update an organization
          * @param {number} id The ID of the organization
          * @param {UpdateOrganizationRequest} [UpdateOrganizationRequest] 
 
@@ -653,8 +653,8 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
         /**
-         * Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
-         * @summary Delete a organization
+         * Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
+         * @summary Delete an organization
          * @param {number} id The ID of the organization
 
          * @throws {RequiredError}
@@ -665,7 +665,7 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * Same as `deleteOrganization`, but resolves with the response body together with the HTTP status and headers.
-         * @summary Delete a organization
+         * @summary Delete an organization
          * @param {number} id The ID of the organization
 
          * @throws {RequiredError}
@@ -700,7 +700,7 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * Returns the details of a specific organization.
-         * @summary Get details of a organization
+         * @summary Get details of an organization
          * @param {number} id The ID of the organization
          * @param {Set<'next_activity_id' | 'last_activity_id' | 'open_deals_count' | 'related_open_deals_count' | 'closed_deals_count' | 'related_closed_deals_count' | 'email_messages_count' | 'people_count' | 'activities_count' | 'done_activities_count' | 'undone_activities_count' | 'files_count' | 'notes_count' | 'followers_count' | 'won_deals_count' | 'related_won_deals_count' | 'lost_deals_count' | 'related_lost_deals_count' | 'smart_bcc_email'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
          * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
@@ -715,7 +715,7 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * Same as `getOrganization`, but resolves with the response body together with the HTTP status and headers.
-         * @summary Get details of a organization
+         * @summary Get details of an organization
          * @param {number} id The ID of the organization
          * @param {Set<'next_activity_id' | 'last_activity_id' | 'open_deals_count' | 'related_open_deals_count' | 'closed_deals_count' | 'related_closed_deals_count' | 'email_messages_count' | 'people_count' | 'activities_count' | 'done_activities_count' | 'undone_activities_count' | 'files_count' | 'notes_count' | 'followers_count' | 'won_deals_count' | 'related_won_deals_count' | 'lost_deals_count' | 'related_lost_deals_count' | 'smart_bcc_email'>} [include_fields] Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don\&#39;t list them here.
          * @param {Set<string>} [custom_fields] Optional comma separated string array of custom field keys to include in the response. Only keys (&#x60;field_code&#x60;) of custom fields that exist for this entity in the company are accepted; get them from the entity\&#39;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.
@@ -857,8 +857,8 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, true);
         },
         /**
-         * Updates the properties of a organization.
-         * @summary Update a organization
+         * Updates the properties of an organization.
+         * @summary Update an organization
          * @param {number} id The ID of the organization
          * @param {UpdateOrganizationRequest} [UpdateOrganizationRequest] 
 
@@ -870,7 +870,7 @@ export const OrganizationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * Same as `updateOrganization`, but resolves with the response body together with the HTTP status and headers.
-         * @summary Update a organization
+         * @summary Update an organization
          * @param {number} id The ID of the organization
          * @param {UpdateOrganizationRequest} [UpdateOrganizationRequest] 
 
@@ -917,8 +917,8 @@ export const OrganizationsApiFactory = function (configuration?: Configuration, 
             return localVarFp.addOrganizationFollowerWithHttpInfo(requestParameters.id, requestParameters.AddDealFollowerRequest, ).then((request) => request(axios, basePath));
         },
         /**
-         * Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
-         * @summary Delete a organization
+         * Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
+         * @summary Delete an organization
          * @param {OrganizationsApiDeleteOrganizationRequest} requestParameters Request parameters.
 
          * @throws {RequiredError}
@@ -944,7 +944,7 @@ export const OrganizationsApiFactory = function (configuration?: Configuration, 
         },
         /**
          * Returns the details of a specific organization.
-         * @summary Get details of a organization
+         * @summary Get details of an organization
          * @param {OrganizationsApiGetOrganizationRequest} requestParameters Request parameters.
 
          * @throws {RequiredError}
@@ -1008,8 +1008,8 @@ export const OrganizationsApiFactory = function (configuration?: Configuration, 
             return localVarFp.searchOrganizationWithHttpInfo(requestParameters.term, requestParameters.fields, requestParameters.exact_match, requestParameters.limit, requestParameters.cursor, ).then((request) => request(axios, basePath));
         },
         /**
-         * Updates the properties of a organization.
-         * @summary Update a organization
+         * Updates the properties of an organization.
+         * @summary Update an organization
          * @param {OrganizationsApiUpdateOrganizationRequest} requestParameters Request parameters.
 
          * @throws {RequiredError}
@@ -1408,8 +1408,8 @@ export class OrganizationsApi extends BaseAPI {
     }
 
     /**
-     * Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
-     * @summary Delete a organization
+     * Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
+     * @summary Delete an organization
      * @param {OrganizationsApiDeleteOrganizationRequest} requestParameters Request parameters.
 
      * @throws {RequiredError}
@@ -1457,7 +1457,7 @@ export class OrganizationsApi extends BaseAPI {
 
     /**
      * Returns the details of a specific organization.
-     * @summary Get details of a organization
+     * @summary Get details of an organization
      * @param {OrganizationsApiGetOrganizationRequest} requestParameters Request parameters.
 
      * @throws {RequiredError}
@@ -1576,8 +1576,8 @@ export class OrganizationsApi extends BaseAPI {
     }
 
     /**
-     * Updates the properties of a organization.
-     * @summary Update a organization
+     * Updates the properties of an organization.
+     * @summary Update an organization
      * @param {OrganizationsApiUpdateOrganizationRequest} requestParameters Request parameters.
 
      * @throws {RequiredError}
