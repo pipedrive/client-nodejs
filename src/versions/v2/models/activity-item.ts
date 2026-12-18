@@ -55,6 +55,11 @@ export interface ActivityItem {
     */
     'creator_user_id'?: number | null;
     /**
+    * The ID of the user who last updated the activity
+    * @type {number}
+    */
+    'update_user_id'?: number | null;
+    /**
     * Whether the activity is deleted or not
     * @type {boolean}
     */
